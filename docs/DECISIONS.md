@@ -112,3 +112,27 @@ You asked both to "change this project" and to "create a new GitHub repo". This 
 only push to `mngvn/hearclear`, so the app replaces the old HearClear translator in place
 (the useful VAD logic was ported). Moving it to a fresh repo later is a `git push` to a new
 remote.
+
+## D10. Web first; native audio is a stub
+
+The brief targets Expo + React Native Web, and the latency budget depends on Web Audio
+(gapless chunk scheduling) and `getUserMedia`. `src/lib/audio/mic.ts` / `player.ts` are
+native stubs behind the same `Mic` / `Player` interfaces; everything else (store aside,
+see D6) is platform-neutral. A native port is an `expo-audio` (or a PCM-streaming module)
+adapter for those two interfaces plus an expo-sqlite `Store`.
+
+## D11. Every provider has an offline mock
+
+Each provider (LLM, STT, TTS, scoring) falls back to a deterministic mock when its key is
+missing, and the overlay says so ("MOCK MODE"). This keeps the whole loop runnable and
+testable without accounts (`npm run e2e` drives it in Chromium with a fake mic), and lets
+you add keys one at a time. Mocks never pretend to be real: the mock STT replays scripted
+learner lines and the mock TTS hums.
+
+## D12. Smaller defaults
+
+- Mic sensitivity defaults to 55/100 (speech onset ≈ noise floor + 10 dB after calibration; 0 → +18 dB, 100 → +4 dB).
+- Free chat uses an informal café scenario; role-play reuses each lesson's scenario
+  without goals, guided mode adds the goals and goal detection.
+- Cost meter prices are list-price estimates from env (see `server/.env.example`); the
+  server reports the cost of each call, the client sums per session and per local day.
