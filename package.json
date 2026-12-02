@@ -37,7 +37,8 @@
     "typecheck": "tsc --noEmit && npm --prefix server run typecheck",
     "test": "vitest run",
     "test:watch": "vitest",
-    "lint": "expo lint"
+    "lint": "expo lint",
+    "e2e": "node scripts/e2e.mjs"
   },
   "private": true
 }
