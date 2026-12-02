@@ -1,0 +1,153 @@
+// HearClear API proxy: holds the API keys, serves the conversation WebSocket and two REST routes.
+import { createServer, type IncomingMessage, type ServerResponse } from 'node:http';
+import { WebSocketServer } from 'ws';
+import { ACCENTS } from '../../shared/accents';
+import { addCost, zeroCost } from '../../shared/cost';
+import { pronunciationCandidates, prioritizeCorrections } from '../../shared/feedback';
+import { unknownPhoneCodes } from '../../shared/ipa';
+import type { ClientMessage, ProviderInfo, ScoreRequest, ScoreResponse, TtsRequest } from '../../shared/protocol';
+import { ttsCost } from '../../shared/cost';
+import { base64ToBytes } from '../../shared/wav';
+import { config } from './config';
+import { createLlmProvider } from './llm';
+import { ConversationSession, errorText } from './pipeline/session';
+import { createPronunciation, createStt, createTts } from './speech';
+
+const llm = createLlmProvider();
+const stt = createStt();
+const tts = createTts();
+const pronunciation = createPronunciation();
+
+const providers: ProviderInfo = {
+  llm: llm.name,
+  stt: stt.name,
+  tts: tts.name,
+  pronunciation: pronunciation.name,
+  mock: [llm.name, stt.name, tts.name, pronunciation.name].some((n) => n === 'mock'),
+};
+
+const log = (...args: unknown[]) => console.log(new Date().toISOString(), ...args);
+
+function cors(req: IncomingMessage, res: ServerResponse) {
+  const origin = req.headers.origin;
+  const allowed = config.allowedOrigins.includes('*') || (origin && config.allowedOrigins.includes(origin));
+  if (allowed) res.setHeader('Access-Control-Allow-Origin', origin ?? '*');
+  res.setHeader('Access-Control-Allow-Headers', 'Content-Type');
+  res.setHeader('Access-Control-Allow-Methods', 'GET, POST, OPTIONS');
+}
+
+async function readJson<T>(req: IncomingMessage, limit = 8_000_000): Promise<T> {
+  const chunks: Buffer[] = [];
+  let size = 0;
+  for await (const c of req) {
+    size += (c as Buffer).length;
+    if (size > limit) throw new Error('Request too large');
+    chunks.push(c as Buffer);
+  }
+  return JSON.parse(Buffer.concat(chunks).toString('utf8')) as T;
+}
+
+function json(res: ServerResponse, status: number, body: unknown) {
+  res.writeHead(status, { 'Content-Type': 'application/json' });
+  res.end(JSON.stringify(body));
+}
+
+const server = createServer(async (req, res) => {
+  cors(req, res);
+  if (req.method === 'OPTIONS') {
+    res.writeHead(204).end();
+    return;
+  }
+  try {
+    if (req.method === 'GET' && req.url === '/health') {
+      json(res, 200, { ok: true, providers, unknownPhoneCodes: unknownPhoneCodes() });
+      return;
+    }
+    if (req.method === 'POST' && req.url === '/api/tts') {
+      const body = await readJson<TtsRequest>(req);
+      if (!body.text || !ACCENTS[body.accent]) return json(res, 400, { error: 'text and a valid accent are required' });
+      const rate = Math.min(1.5, Math.max(0.5, body.rate ?? 1));
+      const audio = await tts.synthesize(body.text.slice(0, 400), body.accent, rate);
+      res.writeHead(200, {
+        'Content-Type': audio.mime,
+        'X-Cost-Usd': String(ttsCost(body.text.length, config.prices)),
+      });
+      res.end(Buffer.from(audio.audio));
+      return;
+    }
+    if (req.method === 'POST' && req.url === '/api/score') {
+      const body = await readJson<ScoreRequest>(req);
+      if (!body.audio || !body.text || !ACCENTS[body.accent]) {
+        return json(res, 400, { error: 'audio, text and a valid accent are required' });
+      }
+      const result = await pronunciation.score(base64ToBytes(body.audio), body.text, body.accent);
+      const out: ScoreResponse = {
+        pronunciation: result,
+        corrections: prioritizeCorrections(pronunciationCandidates(result, ACCENTS[body.accent].lang)),
+        cost: addCost(zeroCost(), { scoring: config.prices.scoringPerCall }),
+      };
+      json(res, 200, out);
+      return;
+    }
+    json(res, 404, { error: 'not found' });
+  } catch (e) {
+    log('http error', e);
+    json(res, 500, { error: errorText(e) });
+  }
+});
+
+const wss = new WebSocketServer({ noServer: true, maxPayload: 2_000_000 });
+
+server.on('upgrade', (req, socket, head) => {
+  if (!req.url?.startsWith('/ws')) {
+    socket.destroy();
+    return;
+  }
+  const origin = req.headers.origin;
+  if (!config.allowedOrigins.includes('*') && (!origin || !config.allowedOrigins.includes(origin))) {
+    socket.destroy();
+    return;
+  }
+  wss.handleUpgrade(req, socket, head, (ws) => wss.emit('connection', ws, req));
+});
+
+wss.on('connection', (ws) => {
+  const session = new ConversationSession({
+    llm,
+    stt,
+    tts,
+    pronunciation,
+    prices: config.prices,
+    send: (m) => {
+      if (ws.readyState === ws.OPEN) ws.send(JSON.stringify(m));
+    },
+    log,
+  });
+  ws.send(JSON.stringify({ type: 'ready', providers }));
+  ws.on('message', (data, isBinary) => {
+    if (isBinary) {
+      const buf = data as Buffer;
+      const even = buf.byteLength - (buf.byteLength % 2);
+      const copy = buf.buffer.slice(buf.byteOffset, buf.byteOffset + even) as ArrayBuffer;
+      session.handleAudio(new Int16Array(copy));
+      return;
+    }
+    let msg: ClientMessage;
+    try {
+      msg = JSON.parse(data.toString()) as ClientMessage;
+    } catch {
+      return;
+    }
+    session.handle(msg).catch((e) => {
+      log('session error', e);
+      ws.send(JSON.stringify({ type: 'error', message: errorText(e) }));
+    });
+  });
+  ws.on('close', () => session.close());
+});
+
+server.listen(config.port, config.host, () => {
+  log(`HearClear server on http://${config.host}:${config.port}`);
+  log('providers:', providers);
+  if (providers.mock) log('Some providers are mocks — set API keys in server/.env for real speech and replies.');
+});
