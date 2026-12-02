@@ -1,0 +1,451 @@
+{
+  "lang": "es",
+  "units": [
+    {
+      "id": "es-u1",
+      "title": "¡Hola!",
+      "level": "A1",
+      "description": "Greet people, give your name, ask theirs.",
+      "lessons": [
+        {
+          "id": "es-1-1",
+          "title": "Meet someone at a party",
+          "scenario": {
+            "setting": "A birthday party at a friend's flat",
+            "partner": "Lucía, 25, studies architecture, very sociable",
+            "role": "You've just met the learner in the kitchen. Be curious and welcoming.",
+            "register": "informal",
+            "opener": "Say hi, give your name, and ask the learner's name."
+          },
+          "goals": [
+            { "id": "own-name", "text": "Say your name", "userPatterns": ["me llamo", "mi nombre es", "soy [a-z]+$"] },
+            { "id": "her-name", "text": "Find out her name", "userPatterns": ["como te llamas", "como se llama", "cual es tu nombre", "tu nombre"] },
+            { "id": "origin", "text": "Ask where she's from", "userPatterns": ["de donde (eres|es usted|vienes|es)", "eres de"] }
+          ],
+          "vocab": [
+            { "term": "¡Hola!", "gloss": "Hi!" },
+            { "term": "Me llamo…", "gloss": "My name is…" },
+            { "term": "¿Y tú?", "gloss": "And you?" },
+            { "term": "Mucho gusto", "gloss": "Nice to meet you" },
+            { "term": "Soy de…", "gloss": "I'm from…" }
+          ],
+          "phrases": ["Hola, me llamo Sam.", "¿Cómo te llamas?", "¿De dónde eres?", "¡Mucho gusto!"]
+        },
+        {
+          "id": "es-1-2",
+          "title": "Name and job",
+          "scenario": {
+            "setting": "Waiting in line at a food truck festival",
+            "partner": "Lucía, 29, a graphic designer, chatty",
+            "role": "Start small talk with the learner while you wait.",
+            "register": "informal",
+            "opener": "Comment on how long the line is, then introduce yourself."
+          },
+          "goals": [
+            { "id": "her-name", "text": "Find out her name", "userPatterns": ["como te llamas", "como se llama", "cual es tu nombre"] },
+            { "id": "her-job", "text": "Find out her job", "userPatterns": ["a que te dedicas", "a que se dedica", "en que trabajas", "de que trabajas", "que haces", "cual es tu (trabajo|profesion)", "donde trabajas"] },
+            { "id": "own-job", "text": "Say what you do", "userPatterns": ["soy (estudiante|profesor|profesora|ingeniero|ingeniera|medico|medica|enfermero|enfermera|programador|programadora|abogado|abogada|mesero|mesera|camarero|camarera|vendedor|vendedora|jubilado|jubilada|disenador|disenadora|contador|contadora|cocinero|cocinera)", "trabajo (en|como|de|para)", "estudio"] }
+          ],
+          "vocab": [
+            { "term": "¿A qué te dedicas?", "gloss": "What do you do (for work)?" },
+            { "term": "Trabajo en…", "gloss": "I work in/at…" },
+            { "term": "Soy estudiante", "gloss": "I'm a student" },
+            { "term": "¡Qué interesante!", "gloss": "How interesting!" },
+            { "term": "¿Y tú?", "gloss": "And you?" }
+          ],
+          "phrases": ["¿Cómo te llamas?", "¿A qué te dedicas?", "Soy ingeniero.", "Trabajo en una escuela."]
+        }
+      ]
+    },
+    {
+      "id": "es-u2",
+      "title": "En la cafetería",
+      "level": "A1",
+      "description": "Order drinks and snacks, pay politely.",
+      "lessons": [
+        {
+          "id": "es-2-1",
+          "title": "Order a coffee",
+          "scenario": {
+            "setting": "A busy café in the city centre, morning rush",
+            "partner": "Javier, the waiter, quick and friendly",
+            "role": "Take the learner's order, mention prices, bring the bill when asked.",
+            "register": "formal",
+            "opener": "Greet the customer and ask what they would like."
+          },
+          "goals": [
+            { "id": "order", "text": "Order a coffee", "userPatterns": ["(quiero|quisiera|me (da|pone|trae)|me gustaria|para mi|voy a (tomar|querer)) (un|una|dos) (cafe|cortado|americano|capuchino|te|chocolate)", "(un|una) (cafe|cortado|americano|capuchino) .*por favor"] },
+            { "id": "price", "text": "Ask how much it is", "userPatterns": ["cuanto (es|cuesta|vale|le debo|seria)", "que precio"] },
+            { "id": "bill", "text": "Ask for the bill", "userPatterns": ["la cuenta", "(puedo|podria) pagar", "me cobra"] }
+          ],
+          "vocab": [
+            { "term": "Quisiera…", "gloss": "I would like…" },
+            { "term": "un café con leche", "gloss": "a coffee with milk" },
+            { "term": "por favor", "gloss": "please" },
+            { "term": "La cuenta, por favor", "gloss": "The bill, please" },
+            { "term": "¿Cuánto es?", "gloss": "How much is it?" }
+          ],
+          "phrases": ["Quisiera un café con leche, por favor.", "¿Cuánto es?", "La cuenta, por favor."]
+        },
+        {
+          "id": "es-2-2",
+          "title": "Breakfast at the bakery",
+          "scenario": {
+            "setting": "A neighbourhood bakery with a few tables",
+            "partner": "Doña Carmen, the owner, warm and talkative",
+            "role": "Serve the learner; you have pan dulce or croissants, tostadas, fresh orange juice.",
+            "register": "formal",
+            "opener": "Say good morning and ask what they'd like."
+          },
+          "goals": [
+            { "id": "ask-have", "text": "Ask if they have something", "userPatterns": ["(tiene|tienen|hay|le queda|les quedan?) (un|una|unos|unas|algo|pan|jugo|zumo|croissant|cruasan|tostada)"] },
+            { "id": "order-two", "text": "Order two different things", "userPatterns": ["(un|una|dos).*\\by (un|una|dos)"] },
+            { "id": "here-togo", "text": "Say if it's to eat here or to go", "userPatterns": ["para (llevar|aqui|tomar aqui|comer aqui)"] }
+          ],
+          "vocab": [
+            { "term": "¿Tiene… ?", "gloss": "Do you have…?" },
+            { "term": "un zumo / un jugo de naranja", "gloss": "an orange juice (Spain / Latin America)" },
+            { "term": "una tostada", "gloss": "a slice of toast" },
+            { "term": "para llevar", "gloss": "to take away" },
+            { "term": "para tomar aquí", "gloss": "to have here" }
+          ],
+          "phrases": ["¿Tiene croissants?", "Una tostada y un jugo de naranja, por favor.", "Es para llevar."]
+        }
+      ]
+    },
+    {
+      "id": "es-u3",
+      "title": "De compras",
+      "level": "A1",
+      "description": "Numbers, quantities and prices while shopping.",
+      "lessons": [
+        {
+          "id": "es-3-1",
+          "title": "At the market",
+          "scenario": {
+            "setting": "A covered food market, Saturday morning",
+            "partner": "Don Pepe, fruit seller, jokes a lot",
+            "role": "Sell fruit and vegetables; prices are per kilo; suggest what's in season.",
+            "register": "formal",
+            "opener": "Call out to the customer and ask what they need."
+          },
+          "goals": [
+            { "id": "quantity", "text": "Ask for a quantity of something", "userPatterns": ["(un|medio|dos|tres|cuatro|cinco|un cuarto de|500|quinientos).*(kilo|gramos|docena|manojo|bolsa)", "(un|medio) kilo de"] },
+            { "id": "price", "text": "Ask the price", "userPatterns": ["cuanto (es|cuesta|vale|sale|le debo)", "a como (esta|estan|es)", "que precio"] },
+            { "id": "pay", "text": "Say how you'll pay", "userPatterns": ["con tarjeta", "en efectivo", "(puedo|se puede) pagar"] }
+          ],
+          "vocab": [
+            { "term": "un kilo de…", "gloss": "a kilo of…" },
+            { "term": "medio kilo", "gloss": "half a kilo" },
+            { "term": "¿A cómo está el kilo?", "gloss": "How much per kilo?" },
+            { "term": "con tarjeta / en efectivo", "gloss": "by card / in cash" },
+            { "term": "Nada más, gracias", "gloss": "That's all, thanks" }
+          ],
+          "phrases": ["Quiero un kilo de tomates, por favor.", "¿A cómo está el kilo?", "¿Puedo pagar con tarjeta?", "Nada más, gracias."]
+        },
+        {
+          "id": "es-3-2",
+          "title": "Buying clothes",
+          "scenario": {
+            "setting": "A small clothes shop",
+            "partner": "Valeria, shop assistant, helpful",
+            "role": "Help the learner find a jacket; sizes S to XL; fitting rooms at the back.",
+            "register": "formal",
+            "opener": "Ask if you can help."
+          },
+          "goals": [
+            { "id": "size", "text": "Ask for your size", "userPatterns": ["talla", "en (s|m|l|xl|chica|mediana|grande)\\b", "mas (grande|chica|pequena)"] },
+            { "id": "try", "text": "Ask to try it on", "userPatterns": ["probar(me|mela|melo)?", "probador"] },
+            { "id": "price", "text": "Ask the price", "userPatterns": ["cuanto (es|cuesta|vale)", "que precio"] }
+          ],
+          "vocab": [
+            { "term": "una chaqueta / una chamarra", "gloss": "a jacket (Spain / Mexico)" },
+            { "term": "¿La tiene en talla M?", "gloss": "Do you have it in size M?" },
+            { "term": "¿Me la puedo probar?", "gloss": "Can I try it on?" },
+            { "term": "el probador", "gloss": "the fitting room" },
+            { "term": "muy grande / muy pequeña", "gloss": "too big / too small" }
+          ],
+          "phrases": ["¿La tiene en talla M?", "¿Me la puedo probar?", "Es un poco grande.", "¿Cuánto cuesta?"]
+        }
+      ]
+    },
+    {
+      "id": "es-u4",
+      "title": "¿Dónde está…?",
+      "level": "A1",
+      "description": "Ask for and understand directions.",
+      "lessons": [
+        {
+          "id": "es-4-1",
+          "title": "Find the metro",
+          "scenario": {
+            "setting": "A street corner, the learner is looking at their phone",
+            "partner": "Don Ramón, 65, a local reading the newspaper on a bench",
+            "role": "Give simple directions to the nearest metro station: straight on, second left, 5 minutes.",
+            "register": "formal",
+            "opener": "Notice the learner looks lost and offer help."
+          },
+          "goals": [
+            { "id": "where", "text": "Ask where the metro is", "userPatterns": ["donde (esta|queda|hay)", "busco", "como (llego|se llega|voy)", "hay .* (cerca|por aqui)"] },
+            { "id": "far", "text": "Ask if it's far", "userPatterns": ["(esta|queda) (lejos|cerca)", "cuanto (tiempo|tardo|se tarda)", "a cuantos (minutos|metros)"] },
+            { "id": "repeat", "text": "Repeat a direction back", "userPatterns": ["a la (izquierda|derecha)", "(todo )?(derecho|recto)"] }
+          ],
+          "vocab": [
+            { "term": "Disculpe", "gloss": "Excuse me (formal)" },
+            { "term": "¿Dónde está… ?", "gloss": "Where is…?" },
+            { "term": "todo recto / todo derecho", "gloss": "straight on (Spain / Mexico)" },
+            { "term": "a la izquierda / a la derecha", "gloss": "on the left / right" },
+            { "term": "¿Está lejos?", "gloss": "Is it far?" }
+          ],
+          "phrases": ["Disculpe, ¿dónde está el metro?", "¿Está lejos?", "¿Todo recto y luego a la izquierda?"]
+        },
+        {
+          "id": "es-4-2",
+          "title": "Lost in the old town",
+          "scenario": {
+            "setting": "Narrow streets in the historic centre",
+            "partner": "Diego, a student who knows the area well",
+            "role": "Explain how to get to the museum: past the church, across the square, on the right.",
+            "register": "informal",
+            "opener": "Ask the learner if they're looking for something."
+          },
+          "goals": [
+            { "id": "where", "text": "Ask the way to the museum", "userPatterns": ["(donde (esta|queda)|como (llego|se llega|voy)|busco).*(museo)", "el museo"] },
+            { "id": "time", "text": "Ask how long it takes", "userPatterns": ["cuanto (tiempo|tardo|se tarda|se hace)", "esta lejos"] },
+            { "id": "check", "text": "Check you understood", "userPatterns": ["(entonces|o sea|vale|ok|ah),? (cruzo|sigo|giro|doy vuelta|voy|paso)", "(es|seria) asi", "si entendi bien", "si lo he entendido bien"] }
+          ],
+          "vocab": [
+            { "term": "la plaza", "gloss": "the square" },
+            { "term": "cruzar", "gloss": "to cross" },
+            { "term": "después de la iglesia", "gloss": "after the church" },
+            { "term": "¿Cuánto se tarda?", "gloss": "How long does it take?" },
+            { "term": "Si entendí bien…", "gloss": "If I understood correctly…" }
+          ],
+          "phrases": ["¿Sabes dónde está el museo?", "¿Cuánto se tarda a pie?", "Entonces cruzo la plaza y está a la derecha, ¿no?"]
+        }
+      ]
+    },
+    {
+      "id": "es-u5",
+      "title": "En el hotel",
+      "level": "A1",
+      "description": "Check in and sort out problems at a hotel.",
+      "lessons": [
+        {
+          "id": "es-5-1",
+          "title": "Check-in",
+          "scenario": {
+            "setting": "The reception of a small hotel in the evening",
+            "partner": "Sr. Morales, the receptionist, polite and precise",
+            "role": "Check the learner in: ask for the name and passport, explain breakfast (7–10) and give the Wi-Fi code.",
+            "register": "formal",
+            "opener": "Greet the guest and ask how you can help."
+          },
+          "goals": [
+            { "id": "booking", "text": "Say you have a reservation", "userPatterns": ["(tengo|teneis|tenemos) una reserva(cion)?", "(he|hice) (hecho )?una reserva(cion)?", "a nombre de"] },
+            { "id": "breakfast", "text": "Ask about breakfast", "userPatterns": ["desayuno"] },
+            { "id": "wifi", "text": "Ask for the Wi-Fi", "userPatterns": ["wi.?fi", "contrasena", "clave", "internet"] }
+          ],
+          "vocab": [
+            { "term": "Tengo una reserva a nombre de…", "gloss": "I have a booking under the name…" },
+            { "term": "una habitación doble", "gloss": "a double room" },
+            { "term": "¿A qué hora es el desayuno?", "gloss": "What time is breakfast?" },
+            { "term": "la contraseña del wifi", "gloss": "the Wi-Fi password" },
+            { "term": "la llave", "gloss": "the key" }
+          ],
+          "phrases": ["Buenas noches, tengo una reserva a nombre de Martín.", "¿A qué hora es el desayuno?", "¿Cuál es la contraseña del wifi?"]
+        },
+        {
+          "id": "es-5-2",
+          "title": "A problem with the room",
+          "scenario": {
+            "setting": "The hotel reception, the next morning",
+            "partner": "Sra. Ortega, the receptionist, apologetic",
+            "role": "Listen to the complaint, apologise, offer to send someone or change the room.",
+            "register": "formal",
+            "opener": "Ask the guest if everything is all right."
+          },
+          "goals": [
+            { "id": "problem", "text": "Explain the problem", "userPatterns": ["no funciona", "no (hay|tengo) (agua caliente|toallas|jabon|calefaccion)", "(hay mucho|demasiado) ruido", "(hace|esta) (mucho )?(calor|frio)", "(un|el) problema"] },
+            { "id": "change", "text": "Ask to change rooms", "userPatterns": ["cambiar(me)? de habitacion", "otra habitacion"] }
+          ],
+          "vocab": [
+            { "term": "La ducha no funciona", "gloss": "The shower doesn't work" },
+            { "term": "No hay agua caliente", "gloss": "There's no hot water" },
+            { "term": "Hay mucho ruido", "gloss": "It's very noisy" },
+            { "term": "¿Puedo cambiar de habitación?", "gloss": "Can I change rooms?" },
+            { "term": "el aire acondicionado", "gloss": "the air conditioning" }
+          ],
+          "phrases": ["Hay un problema con mi habitación.", "No hay agua caliente.", "¿Puedo cambiar de habitación?"]
+        }
+      ]
+    },
+    {
+      "id": "es-u6",
+      "title": "Mi día",
+      "level": "A2",
+      "description": "Daily routine, times, making plans.",
+      "lessons": [
+        {
+          "id": "es-6-1",
+          "title": "Morning routines",
+          "scenario": {
+            "setting": "A language-exchange meetup in a bar",
+            "partner": "Andrés, 30, a nurse who works early shifts",
+            "role": "Chat about daily routines and ask about the learner's.",
+            "register": "informal",
+            "opener": "Joke that you're tired because you got up at 5 a.m."
+          },
+          "goals": [
+            { "id": "own-time", "text": "Say when you get up", "userPatterns": ["me (levanto|despierto)"] },
+            { "id": "his-time", "text": "Ask what time he starts work", "userPatterns": ["a que hora (empiezas|entras|te levantas|sales|terminas|trabajas)"] },
+            { "id": "own-day", "text": "Describe your day", "userPatterns": ["(trabajo|empiezo|termino|estudio|como|desayuno|vuelvo|regreso)"] }
+          ],
+          "vocab": [
+            { "term": "me levanto a las…", "gloss": "I get up at…" },
+            { "term": "¿A qué hora empiezas?", "gloss": "What time do you start?" },
+            { "term": "por la mañana / por la noche", "gloss": "in the morning / at night" },
+            { "term": "normalmente", "gloss": "usually" },
+            { "term": "vuelvo a casa", "gloss": "I go back home" }
+          ],
+          "phrases": ["Normalmente me levanto a las siete.", "¿A qué hora empiezas a trabajar?", "Termino a las seis."]
+        },
+        {
+          "id": "es-6-2",
+          "title": "Make weekend plans",
+          "scenario": {
+            "setting": "A phone call with a friend",
+            "partner": "Sofía, an old friend, free this weekend",
+            "role": "Plan something together; you're free Saturday afternoon and Sunday.",
+            "register": "informal",
+            "opener": "Say hi and ask what the learner is doing this weekend."
+          },
+          "goals": [
+            { "id": "suggest", "text": "Suggest an activity", "userPatterns": ["(quieres|te apetece|te late|que tal si|vamos a|podemos|podriamos).*(ir|ver|comer|tomar|hacer|visitar)"] },
+            { "id": "time", "text": "Agree on a day and time", "userPatterns": ["(el )?(sabado|domingo|manana|esta noche)", "a las (\\d+|una|dos|tres|cuatro|cinco|seis|siete|ocho|nueve|diez|once|doce)"] },
+            { "id": "place", "text": "Say where to meet", "userPatterns": ["(nos vemos|quedamos|nos encontramos) (en|delante|enfrente|afuera)", "(delante|enfrente|afuera) de"] }
+          ],
+          "vocab": [
+            { "term": "¿Te apetece… ? / ¿Se te antoja… ?", "gloss": "Do you fancy…? (Spain / Mexico)" },
+            { "term": "¿Dónde quedamos?", "gloss": "Where shall we meet?" },
+            { "term": "el sábado por la tarde", "gloss": "Saturday afternoon" },
+            { "term": "¡Perfecto!", "gloss": "Sounds good!" },
+            { "term": "enfrente del cine", "gloss": "opposite the cinema" }
+          ],
+          "phrases": ["¿Quieres ir al cine el sábado?", "¿Quedamos a las cinco?", "Nos vemos enfrente del cine."]
+        }
+      ]
+    },
+    {
+      "id": "es-u7",
+      "title": "En el restaurante",
+      "level": "A2",
+      "description": "Order a full meal, ask for advice, handle a problem.",
+      "lessons": [
+        {
+          "id": "es-7-1",
+          "title": "Dinner for one",
+          "scenario": {
+            "setting": "A family restaurant with a menu of the day",
+            "partner": "Roberto, the waiter, proud of the kitchen",
+            "role": "Take the order; today's special is grilled fish with rice; there's a vegetarian option.",
+            "register": "formal",
+            "opener": "Welcome the guest and offer the menu."
+          },
+          "goals": [
+            { "id": "recommend", "text": "Ask for a recommendation", "userPatterns": ["que (me )?recomienda", "(me )?recomienda", "la especialidad", "el (plato|menu) del dia"] },
+            { "id": "order", "text": "Order a starter and a main course", "userPatterns": ["de (primero|entrada|segundo|plato fuerte|plato principal)", "para (empezar|comer)"] },
+            { "id": "diet", "text": "Mention a dietary need", "userPatterns": ["soy (vegetariano|vegetariana|vegano|vegana|alergico|alergica)", "sin (carne|gluten|lactosa|cerdo|nueces)", "no como"] }
+          ],
+          "vocab": [
+            { "term": "¿Qué me recomienda?", "gloss": "What do you recommend?" },
+            { "term": "el menú del día", "gloss": "today's set menu" },
+            { "term": "de primero / de segundo", "gloss": "for the first / second course" },
+            { "term": "Soy vegetariano(a)", "gloss": "I'm vegetarian" },
+            { "term": "agua natural", "gloss": "still water" }
+          ],
+          "phrases": ["¿Qué me recomienda?", "De primero quiero la sopa.", "Soy alérgica a las nueces."]
+        },
+        {
+          "id": "es-7-2",
+          "title": "There's a mistake",
+          "scenario": {
+            "setting": "The same restaurant, the main course has just arrived",
+            "partner": "Roberto, the waiter, slightly flustered",
+            "role": "You brought the wrong dish; apologise and fix it; then handle the bill.",
+            "register": "formal",
+            "opener": "Put the plate down and say buen provecho."
+          },
+          "goals": [
+            { "id": "complain", "text": "Politely say there's a mistake", "userPatterns": ["(hay|creo que hay) un error", "(esto )?no es (lo que|mi|el)", "no (pedi|he pedido)", "(yo )?(pedi|he pedido)"] },
+            { "id": "bill", "text": "Ask for the bill", "userPatterns": ["la cuenta", "(puedo|podria) pagar"] }
+          ],
+          "vocab": [
+            { "term": "Disculpe, creo que hay un error", "gloss": "Excuse me, I think there's a mistake" },
+            { "term": "Yo pedí…", "gloss": "I ordered…" },
+            { "term": "No pasa nada", "gloss": "No problem" },
+            { "term": "frío", "gloss": "cold" },
+            { "term": "la cuenta", "gloss": "the bill" }
+          ],
+          "phrases": ["Disculpe, creo que hay un error.", "Yo pedí el pescado.", "No pasa nada. La cuenta, por favor."]
+        }
+      ]
+    },
+    {
+      "id": "es-u8",
+      "title": "El fin de semana pasado",
+      "level": "A2",
+      "description": "Talk about the past with the preterite.",
+      "lessons": [
+        {
+          "id": "es-8-1",
+          "title": "What did you do?",
+          "scenario": {
+            "setting": "Monday morning at work, by the coffee machine",
+            "partner": "Marta, a colleague who went hiking",
+            "role": "Ask about the learner's weekend and tell them about your hike.",
+            "register": "informal",
+            "opener": "Ask the learner how their weekend was."
+          },
+          "goals": [
+            { "id": "own-past", "text": "Say something you did", "userPatterns": ["\\b(fui|vi|comi|visite|hice|jugue|lei|sali|trabaje|descanse|dormi|compre|estuve)\\b", "me quede"] },
+            { "id": "her-past", "text": "Ask what she did", "userPatterns": ["(y tu|que hiciste|que tal tu|como te fue)"] },
+            { "id": "opinion", "text": "Say how it was", "userPatterns": ["(fue|estuvo) (genial|bien|increible|aburrido|divertido|padre|super|chido|guay)"] }
+          ],
+          "vocab": [
+            { "term": "¿Qué tal el fin de semana?", "gloss": "How was the weekend?" },
+            { "term": "Fui a…", "gloss": "I went to…" },
+            { "term": "Vi una película", "gloss": "I watched a film" },
+            { "term": "Estuvo genial", "gloss": "It was great" },
+            { "term": "¿Y tú, qué hiciste?", "gloss": "And you, what did you do?" }
+          ],
+          "phrases": ["Vi una película con unos amigos.", "Me quedé en casa.", "¿Y tú, qué hiciste?", "Estuvo genial."]
+        },
+        {
+          "id": "es-8-2",
+          "title": "Tell me about your trip",
+          "scenario": {
+            "setting": "Dinner at a friend's place",
+            "partner": "Pablo, a friend who loves travelling",
+            "role": "Ask about the learner's last trip; share a memory from Buenos Aires.",
+            "register": "informal",
+            "opener": "Ask the learner where they went on holiday."
+          },
+          "goals": [
+            { "id": "where", "text": "Say where you went", "userPatterns": ["fui a", "visite", "estuve en"] },
+            { "id": "how", "text": "Say how it was", "userPatterns": ["(fue|estuvo) (genial|bien|increible|precioso|bonito|padre|super|maravilloso|chido|guay)"] },
+            { "id": "ask", "text": "Ask about his travels", "userPatterns": ["(has estado|has ido|alguna vez|ya fuiste|conoces)"] }
+          ],
+          "vocab": [
+            { "term": "Fui a Italia", "gloss": "I went to Italy" },
+            { "term": "durante una semana", "gloss": "for a week" },
+            { "term": "Fue precioso", "gloss": "It was beautiful" },
+            { "term": "¿Has estado en… ?", "gloss": "Have you been to…?" },
+            { "term": "comimos", "gloss": "we ate" }
+          ],
+          "phrases": ["Fui a Portugal en mayo.", "¡Fue increíble!", "¿Has estado en Canadá?"]
+        }
+      ]
+    }
+  ]
+}

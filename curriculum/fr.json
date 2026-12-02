@@ -1,0 +1,451 @@
+{
+  "lang": "fr",
+  "units": [
+    {
+      "id": "fr-u1",
+      "title": "Bonjour !",
+      "level": "A1",
+      "description": "Greet people, give your name, ask theirs.",
+      "lessons": [
+        {
+          "id": "fr-1-1",
+          "title": "Meet someone at a party",
+          "scenario": {
+            "setting": "A small party for international students in a flat in Paris",
+            "partner": "Léa, 24, a friendly design student",
+            "role": "You've just met the learner by the snacks. Be curious and welcoming.",
+            "register": "informal",
+            "opener": "Say hi, give your first name, and ask the learner's name."
+          },
+          "goals": [
+            { "id": "own-name", "text": "Say your name", "userPatterns": ["je m.?appelle", "mon (nom|prenom) (c.?est|est)", "moi,? c.?est"] },
+            { "id": "her-name", "text": "Find out her name", "userPatterns": ["comment (tu t.?appelles|t.?appelles.?tu|vous vous appelez)", "tu t.?appelles comment", "(c.?est quoi|quel est) ton (nom|prenom)"] },
+            { "id": "origin", "text": "Ask where she's from", "userPatterns": ["(tu viens|vous venez|tu es|t.?es) d.?ou", "d.?ou (viens.?tu|tu viens|venez.?vous|vous venez|es.?tu)"] }
+          ],
+          "vocab": [
+            { "term": "Salut !", "gloss": "Hi! (informal)" },
+            { "term": "Je m'appelle…", "gloss": "My name is…" },
+            { "term": "Et toi ?", "gloss": "And you?" },
+            { "term": "Enchanté(e)", "gloss": "Nice to meet you" },
+            { "term": "Je viens de…", "gloss": "I come from…" }
+          ],
+          "phrases": ["Salut, je m'appelle Sam.", "Comment tu t'appelles ?", "Tu viens d'où ?", "Enchanté !"]
+        },
+        {
+          "id": "fr-1-2",
+          "title": "Name and job",
+          "scenario": {
+            "setting": "A coworking space café, during a break",
+            "partner": "Léa, 28, works in marketing, chatty",
+            "role": "You're sitting next to the learner and start small talk.",
+            "register": "informal",
+            "opener": "Comment on the coffee and introduce yourself."
+          },
+          "goals": [
+            { "id": "her-name", "text": "Find out her name", "userPatterns": ["comment (tu t.?appelles|t.?appelles.?tu|vous vous appelez)", "tu t.?appelles comment", "(c.?est quoi|quel est) ton (nom|prenom)"] },
+            { "id": "her-job", "text": "Find out her job", "userPatterns": ["(tu fais|vous faites) quoi( dans la vie)?", "qu.?est.?ce que (tu fais|vous faites)", "que (fais.?tu|faites.?vous)", "(c.?est quoi|quel est) ton (travail|metier|job)", "tu travailles (ou|dans quoi|dans quel)"] },
+            { "id": "own-job", "text": "Say what you do", "userPatterns": ["je suis (etudiant|etudiante|prof|professeur|professeure|ingenieur|ingenieure|medecin|infirmier|infirmiere|developpeur|developpeuse|avocat|avocate|serveur|serveuse|vendeur|vendeuse|retraite|retraitee|designer|comptable|cuisinier|cuisiniere)", "je travaille (comme|dans|a|chez|en)", "j.?etudie"] }
+          ],
+          "vocab": [
+            { "term": "Qu'est-ce que tu fais dans la vie ?", "gloss": "What do you do (for work)?" },
+            { "term": "Je travaille dans…", "gloss": "I work in…" },
+            { "term": "Je suis étudiant(e)", "gloss": "I'm a student" },
+            { "term": "un métier", "gloss": "a job, a trade" },
+            { "term": "C'est intéressant !", "gloss": "That's interesting!" }
+          ],
+          "phrases": ["Comment tu t'appelles ?", "Tu fais quoi dans la vie ?", "Je suis ingénieur.", "Je travaille dans une école."]
+        }
+      ]
+    },
+    {
+      "id": "fr-u2",
+      "title": "Au café",
+      "level": "A1",
+      "description": "Order drinks and snacks, pay politely.",
+      "lessons": [
+        {
+          "id": "fr-2-1",
+          "title": "Order a coffee",
+          "scenario": {
+            "setting": "A busy café near Place de la République, morning",
+            "partner": "Marc, the waiter, efficient but friendly",
+            "role": "Take the learner's order, mention prices, bring the bill when asked.",
+            "register": "formal",
+            "opener": "Greet the customer and ask what they would like."
+          },
+          "goals": [
+            { "id": "order", "text": "Order a coffee", "userPatterns": ["je (voudrais|prendrais|vais prendre|prends) (un|une|deux) (cafe|creme|express|allonge|noisette)", "(un|une) (cafe|creme|express|allonge|noisette).*(s.?il vous plait|svp)"] },
+            { "id": "price", "text": "Ask how much it is", "userPatterns": ["combien", "c.?est combien", "ca fait combien", "quel est le prix"] },
+            { "id": "bill", "text": "Ask for the bill", "userPatterns": ["l.?addition", "la facture", "(je peux|je pourrais|on peut|est.?ce que je peux) payer"] }
+          ],
+          "vocab": [
+            { "term": "Je voudrais…", "gloss": "I would like…" },
+            { "term": "un café crème", "gloss": "a coffee with milk" },
+            { "term": "s'il vous plaît", "gloss": "please (formal)" },
+            { "term": "L'addition, s'il vous plaît", "gloss": "The bill, please" },
+            { "term": "Ça fait combien ?", "gloss": "How much is it?" }
+          ],
+          "phrases": ["Je voudrais un café, s'il vous plaît.", "Ça fait combien ?", "L'addition, s'il vous plaît."]
+        },
+        {
+          "id": "fr-2-2",
+          "title": "Breakfast at the bakery",
+          "scenario": {
+            "setting": "A neighbourhood boulangerie-café",
+            "partner": "Mme Garnier, the baker, warm and quick",
+            "role": "Serve the learner; you have croissants, pains au chocolat, tartines and juice.",
+            "register": "formal",
+            "opener": "Say bonjour and ask what they'd like."
+          },
+          "goals": [
+            { "id": "ask-have", "text": "Ask if they have something", "userPatterns": ["(vous avez|avez.?vous|est.?ce que vous avez|il y a|il reste) (des|du|de la|un|une)"] },
+            { "id": "order-two", "text": "Order two different things", "userPatterns": ["(un|une|deux).*(et|avec) (un|une|deux|du|de la)"] },
+            { "id": "here-togo", "text": "Say if it's to eat here or to go", "userPatterns": ["sur place", "a emporter", "pour emporter"] }
+          ],
+          "vocab": [
+            { "term": "Vous avez… ?", "gloss": "Do you have…?" },
+            { "term": "un pain au chocolat", "gloss": "a chocolate pastry" },
+            { "term": "un jus d'orange", "gloss": "an orange juice" },
+            { "term": "sur place", "gloss": "to eat in" },
+            { "term": "à emporter", "gloss": "to take away" }
+          ],
+          "phrases": ["Vous avez des croissants ?", "Un croissant et un jus d'orange, s'il vous plaît.", "C'est pour emporter."]
+        }
+      ]
+    },
+    {
+      "id": "fr-u3",
+      "title": "Les courses",
+      "level": "A1",
+      "description": "Numbers, quantities and prices while shopping.",
+      "lessons": [
+        {
+          "id": "fr-3-1",
+          "title": "At the market",
+          "scenario": {
+            "setting": "An open-air market on Saturday morning",
+            "partner": "Karim, fruit and vegetable seller, jokes a lot",
+            "role": "Sell fruit and vegetables; prices are per kilo; suggest what's in season.",
+            "register": "formal",
+            "opener": "Call out to the customer and ask what they need."
+          },
+          "goals": [
+            { "id": "quantity", "text": "Ask for a quantity of something", "userPatterns": ["(un|deux|trois|quatre|cinq|un demi|une demi|500|cinq cents).*(kilo|livre|grammes|botte|barquette|douzaine)", "(un|une) (kilo|livre|botte|barquette|douzaine) d"] },
+            { "id": "price", "text": "Ask the price", "userPatterns": ["combien", "c.?est combien", "ca fait combien", "quel est le prix", "ca coute"] },
+            { "id": "pay", "text": "Say how you'll pay", "userPatterns": ["(par|en) carte", "en (especes|liquide)", "(je peux|est.?ce que je peux) payer"] }
+          ],
+          "vocab": [
+            { "term": "un kilo de…", "gloss": "a kilo of…" },
+            { "term": "une barquette de fraises", "gloss": "a punnet of strawberries" },
+            { "term": "C'est combien le kilo ?", "gloss": "How much per kilo?" },
+            { "term": "par carte", "gloss": "by card" },
+            { "term": "C'est tout", "gloss": "That's all" }
+          ],
+          "phrases": ["Je voudrais un kilo de tomates.", "C'est combien le kilo ?", "Je peux payer par carte ?", "C'est tout, merci."]
+        },
+        {
+          "id": "fr-3-2",
+          "title": "Buying clothes",
+          "scenario": {
+            "setting": "A small clothes shop",
+            "partner": "Inès, shop assistant, helpful",
+            "role": "Help the learner find a sweater; sizes S to XL; fitting rooms at the back.",
+            "register": "formal",
+            "opener": "Ask if you can help."
+          },
+          "goals": [
+            { "id": "size", "text": "Ask for your size", "userPatterns": ["taille", "je fais du", "(en|du) (s|m|l|xl|36|38|40|42|44)\\b", "plus (grand|petit)"] },
+            { "id": "try", "text": "Ask to try it on", "userPatterns": ["essayer", "cabine"] },
+            { "id": "price", "text": "Ask the price", "userPatterns": ["combien", "c.?est combien", "ca coute", "quel est le prix"] }
+          ],
+          "vocab": [
+            { "term": "un pull", "gloss": "a sweater" },
+            { "term": "Vous l'avez en M ?", "gloss": "Do you have it in M?" },
+            { "term": "Je peux l'essayer ?", "gloss": "Can I try it on?" },
+            { "term": "la cabine d'essayage", "gloss": "the fitting room" },
+            { "term": "trop grand / trop petit", "gloss": "too big / too small" }
+          ],
+          "phrases": ["Vous l'avez en taille M ?", "Je peux l'essayer ?", "C'est un peu trop grand.", "Il coûte combien ?"]
+        }
+      ]
+    },
+    {
+      "id": "fr-u4",
+      "title": "Où est… ?",
+      "level": "A1",
+      "description": "Ask for and understand directions.",
+      "lessons": [
+        {
+          "id": "fr-4-1",
+          "title": "Find the metro",
+          "scenario": {
+            "setting": "A street corner, the learner is looking at their phone",
+            "partner": "Paul, 60, a local out walking his dog",
+            "role": "Give simple directions to the nearest metro station: straight on, second left, 5 minutes.",
+            "register": "formal",
+            "opener": "Notice the learner looks lost and offer help."
+          },
+          "goals": [
+            { "id": "where", "text": "Ask where the metro is", "userPatterns": ["ou (est|se trouve)", "je cherche", "pour aller (a|au|a la)", "il y a .*(pres d.?ici|par ici)"] },
+            { "id": "far", "text": "Ask if it's far", "userPatterns": ["c.?est loin", "c.?est (pres|a cote)", "a combien de (minutes|metres)", "combien de temps"] },
+            { "id": "repeat", "text": "Repeat a direction back", "userPatterns": ["(a|sur la) gauche", "(a|sur la) droite", "tout droit"] }
+          ],
+          "vocab": [
+            { "term": "Excusez-moi", "gloss": "Excuse me" },
+            { "term": "Où est… ?", "gloss": "Where is…?" },
+            { "term": "tout droit", "gloss": "straight on" },
+            { "term": "à gauche / à droite", "gloss": "on the left / right" },
+            { "term": "C'est loin ?", "gloss": "Is it far?" }
+          ],
+          "phrases": ["Excusez-moi, où est le métro ?", "C'est loin ?", "Tout droit, puis à gauche ?"]
+        },
+        {
+          "id": "fr-4-2",
+          "title": "Lost in the old town",
+          "scenario": {
+            "setting": "Narrow streets in an old town centre",
+            "partner": "Chloé, a student who knows the area well",
+            "role": "Explain how to get to the museum: past the church, across the square, on the right.",
+            "register": "informal",
+            "opener": "Ask the learner if they're looking for something."
+          },
+          "goals": [
+            { "id": "where", "text": "Ask the way to the museum", "userPatterns": ["(ou est|ou se trouve|pour aller|je cherche).*(musee)", "le musee"] },
+            { "id": "time", "text": "Ask how long it takes", "userPatterns": ["combien de temps", "(il faut|ca prend) combien", "c.?est loin"] },
+            { "id": "check", "text": "Check you understood", "userPatterns": ["(donc|alors|d.?accord),? (je|on) (vais|tourne|prends|passe|traverse)", "c.?est (ca|bien ca)", "si j.?ai bien compris"] }
+          ],
+          "vocab": [
+            { "term": "la place", "gloss": "the square" },
+            { "term": "traverser", "gloss": "to cross" },
+            { "term": "après l'église", "gloss": "after the church" },
+            { "term": "Il faut combien de temps ?", "gloss": "How long does it take?" },
+            { "term": "Si j'ai bien compris…", "gloss": "If I understood correctly…" }
+          ],
+          "phrases": ["Tu sais où est le musée ?", "Il faut combien de temps à pied ?", "Donc je traverse la place et c'est à droite ?"]
+        }
+      ]
+    },
+    {
+      "id": "fr-u5",
+      "title": "À l'hôtel",
+      "level": "A1",
+      "description": "Check in and sort out problems at a hotel.",
+      "lessons": [
+        {
+          "id": "fr-5-1",
+          "title": "Check-in",
+          "scenario": {
+            "setting": "The reception of a small hotel in the evening",
+            "partner": "M. Lefèvre, the receptionist, polite and precise",
+            "role": "Check the learner in: ask for the name, passport, explain breakfast (7–10 h) and give the Wi-Fi code.",
+            "register": "formal",
+            "opener": "Greet the guest and ask how you can help."
+          },
+          "goals": [
+            { "id": "booking", "text": "Say you have a reservation", "userPatterns": ["(j.?ai|nous avons) (une|fait une) reservation", "j.?ai reserve", "au nom de"] },
+            { "id": "breakfast", "text": "Ask about breakfast", "userPatterns": ["petit.?dejeuner", "dejeuner"] },
+            { "id": "wifi", "text": "Ask for the Wi-Fi", "userPatterns": ["wi.?fi", "mot de passe", "internet"] }
+          ],
+          "vocab": [
+            { "term": "J'ai une réservation au nom de…", "gloss": "I have a booking under the name…" },
+            { "term": "une chambre double", "gloss": "a double room" },
+            { "term": "Le petit-déjeuner est à quelle heure ?", "gloss": "What time is breakfast?" },
+            { "term": "le code Wi-Fi", "gloss": "the Wi-Fi code" },
+            { "term": "la clé", "gloss": "the key" }
+          ],
+          "phrases": ["Bonsoir, j'ai une réservation au nom de Martin.", "Le petit-déjeuner est à quelle heure ?", "Quel est le code Wi-Fi ?"]
+        },
+        {
+          "id": "fr-5-2",
+          "title": "A problem with the room",
+          "scenario": {
+            "setting": "The hotel reception, the next morning",
+            "partner": "Mme Roche, the receptionist, apologetic",
+            "role": "Listen to the complaint, apologise, offer to send someone or change the room.",
+            "register": "formal",
+            "opener": "Ask the guest if everything is all right."
+          },
+          "goals": [
+            { "id": "problem", "text": "Explain the problem", "userPatterns": ["(ne marche|ne fonctionne) pas", "(il n.?y a pas|pas d.?)(eau chaude|serviette|savon|chauffage)", "(trop|tres) (bruyant|chaud|froid|sale)", "(un|le) probleme"] },
+            { "id": "change", "text": "Ask to change rooms", "userPatterns": ["changer (de chambre|la chambre)", "une autre chambre"] }
+          ],
+          "vocab": [
+            { "term": "La douche ne marche pas", "gloss": "The shower doesn't work" },
+            { "term": "Il n'y a pas d'eau chaude", "gloss": "There's no hot water" },
+            { "term": "C'est trop bruyant", "gloss": "It's too noisy" },
+            { "term": "Est-ce que je peux changer de chambre ?", "gloss": "Can I change rooms?" },
+            { "term": "le chauffage", "gloss": "the heating" }
+          ],
+          "phrases": ["Il y a un problème avec ma chambre.", "Il n'y a pas d'eau chaude.", "Est-ce que je peux changer de chambre ?"]
+        }
+      ]
+    },
+    {
+      "id": "fr-u6",
+      "title": "Ma journée",
+      "level": "A2",
+      "description": "Daily routine, times, making plans.",
+      "lessons": [
+        {
+          "id": "fr-6-1",
+          "title": "Morning routines",
+          "scenario": {
+            "setting": "A language-exchange meetup in a bar",
+            "partner": "Hugo, 30, nurse who works early shifts",
+            "role": "Chat about your daily routine and ask about theirs.",
+            "register": "informal",
+            "opener": "Joke that you're tired because you got up at 5 a.m."
+          },
+          "goals": [
+            { "id": "own-time", "text": "Say when you get up", "userPatterns": ["je me (leve|reveille)"] },
+            { "id": "his-time", "text": "Ask what time he starts work", "userPatterns": ["(a )?quelle heure (tu|est.?ce que tu|vous)", "tu (commences|finis|te leves) (a )?quelle heure"] },
+            { "id": "own-day", "text": "Describe your day", "userPatterns": ["je (travaille|commence|finis|etudie|mange|dejeune|rentre)"] }
+          ],
+          "vocab": [
+            { "term": "je me lève à…", "gloss": "I get up at…" },
+            { "term": "Tu commences à quelle heure ?", "gloss": "What time do you start?" },
+            { "term": "le matin / le soir", "gloss": "in the morning / evening" },
+            { "term": "d'habitude", "gloss": "usually" },
+            { "term": "je rentre", "gloss": "I go home" }
+          ],
+          "phrases": ["D'habitude, je me lève à sept heures.", "Tu commences à quelle heure ?", "Je finis vers dix-huit heures."]
+        },
+        {
+          "id": "fr-6-2",
+          "title": "Make weekend plans",
+          "scenario": {
+            "setting": "A phone call with a friend",
+            "partner": "Camille, an old friend, free this weekend",
+            "role": "Plan something together; you're free Saturday afternoon and Sunday.",
+            "register": "informal",
+            "opener": "Say hi and ask what the learner is doing this weekend."
+          },
+          "goals": [
+            { "id": "suggest", "text": "Suggest an activity", "userPatterns": ["(on|tu veux|ca te dit|si on|on pourrait).*(aller|voir|manger|boire|faire|visiter)"] },
+            { "id": "time", "text": "Agree on a day and time", "userPatterns": ["(samedi|dimanche|demain|ce soir)", "(a|vers) (\\d+|une|deux|trois|quatre|cinq|six|sept|huit|neuf|dix|onze|midi) ?(h|heures?)?"] },
+            { "id": "place", "text": "Say where to meet", "userPatterns": ["(on se retrouve|rendez.?vous|on se voit|devant|a la gare|au cafe|chez)"] }
+          ],
+          "vocab": [
+            { "term": "Ça te dit de… ?", "gloss": "Do you fancy…?" },
+            { "term": "On se retrouve où ?", "gloss": "Where shall we meet?" },
+            { "term": "samedi après-midi", "gloss": "Saturday afternoon" },
+            { "term": "Ça marche !", "gloss": "Sounds good!" },
+            { "term": "devant le cinéma", "gloss": "in front of the cinema" }
+          ],
+          "phrases": ["Ça te dit d'aller au cinéma samedi ?", "On se retrouve à quinze heures ?", "Devant la gare, ça marche !"]
+        }
+      ]
+    },
+    {
+      "id": "fr-u7",
+      "title": "Au restaurant",
+      "level": "A2",
+      "description": "Order a full meal, ask for advice, handle a problem.",
+      "lessons": [
+        {
+          "id": "fr-7-1",
+          "title": "Dinner for one",
+          "scenario": {
+            "setting": "A bistro with a chalkboard menu",
+            "partner": "Julien, the server, proud of the menu",
+            "role": "Take the order; today's special is duck with potatoes; there's a vegetarian risotto.",
+            "register": "formal",
+            "opener": "Welcome the guest and hand them the menu."
+          },
+          "goals": [
+            { "id": "recommend", "text": "Ask for a recommendation", "userPatterns": ["(qu.?est.?ce que|que) vous (recommandez|conseillez)", "vous (recommandez|conseillez)", "la specialite", "le plat du jour"] },
+            { "id": "order", "text": "Order a starter and a main course", "userPatterns": ["(en|comme) (entree|plat)", "le plat principal", "et ensuite"] },
+            { "id": "diet", "text": "Mention a dietary need", "userPatterns": ["je suis (vegetarien|vegetarienne|vegan|vegane|allergique)", "sans (viande|gluten|lactose|porc|noix)", "je ne mange pas"] }
+          ],
+          "vocab": [
+            { "term": "Qu'est-ce que vous me conseillez ?", "gloss": "What do you recommend?" },
+            { "term": "le plat du jour", "gloss": "today's special" },
+            { "term": "en entrée / en plat", "gloss": "as a starter / main" },
+            { "term": "Je suis végétarien(ne)", "gloss": "I'm vegetarian" },
+            { "term": "une carafe d'eau", "gloss": "a jug of tap water" }
+          ],
+          "phrases": ["Qu'est-ce que vous me conseillez ?", "En entrée, je voudrais la soupe.", "Je suis allergique aux noix."]
+        },
+        {
+          "id": "fr-7-2",
+          "title": "There's a mistake",
+          "scenario": {
+            "setting": "The same bistro, the main course has just arrived",
+            "partner": "Julien, the server, slightly flustered",
+            "role": "You brought the wrong dish; apologise and fix it; then handle the bill.",
+            "register": "formal",
+            "opener": "Put the plate down and say bon appétit."
+          },
+          "goals": [
+            { "id": "complain", "text": "Politely say there's a mistake", "userPatterns": ["(il y a|je crois qu.?il y a) une erreur", "(ce n.?est|c.?est) pas (ce que|mon|le bon)", "je n.?ai pas commande", "j.?ai commande"] },
+            { "id": "bill", "text": "Ask for the bill", "userPatterns": ["l.?addition", "(je peux|on peut|est.?ce que je peux) payer"] }
+          ],
+          "vocab": [
+            { "term": "Excusez-moi, il y a une erreur", "gloss": "Excuse me, there's a mistake" },
+            { "term": "J'ai commandé…", "gloss": "I ordered…" },
+            { "term": "Ce n'est pas grave", "gloss": "It's no big deal" },
+            { "term": "froid", "gloss": "cold" },
+            { "term": "l'addition", "gloss": "the bill" }
+          ],
+          "phrases": ["Excusez-moi, je crois qu'il y a une erreur.", "J'ai commandé le risotto.", "Ce n'est pas grave. L'addition, s'il vous plaît."]
+        }
+      ]
+    },
+    {
+      "id": "fr-u8",
+      "title": "Le week-end dernier",
+      "level": "A2",
+      "description": "Talk about the past with the passé composé.",
+      "lessons": [
+        {
+          "id": "fr-8-1",
+          "title": "What did you do?",
+          "scenario": {
+            "setting": "Monday morning at work, by the coffee machine",
+            "partner": "Sophie, a colleague who went hiking",
+            "role": "Ask about the learner's weekend and tell them about your hike.",
+            "register": "informal",
+            "opener": "Ask the learner how their weekend was."
+          },
+          "goals": [
+            { "id": "own-past", "text": "Say something you did", "userPatterns": ["j.?ai (fait|vu|mange|visite|regarde|lu|joue|ecoute|achete|dormi|travaille)", "je suis (alle|allee|sorti|sortie|reste|restee|parti|partie)"] },
+            { "id": "her-past", "text": "Ask what she did", "userPatterns": ["(et toi|tu as fait|qu.?est.?ce que tu as fait|t.?as fait quoi|qu.?as.?tu fait)", "c.?etait comment"] },
+            { "id": "opinion", "text": "Say how it was", "userPatterns": ["c.?etait (super|bien|genial|nul|cool|sympa|incroyable|fatigant|ennuyeux|top)"] }
+          ],
+          "vocab": [
+            { "term": "Tu as passé un bon week-end ?", "gloss": "Did you have a good weekend?" },
+            { "term": "J'ai fait…", "gloss": "I did…" },
+            { "term": "Je suis allé(e)…", "gloss": "I went…" },
+            { "term": "C'était génial", "gloss": "It was great" },
+            { "term": "Et toi ?", "gloss": "And you?" }
+          ],
+          "phrases": ["J'ai vu un film avec des amis.", "Je suis resté à la maison.", "Et toi, qu'est-ce que tu as fait ?", "C'était super."]
+        },
+        {
+          "id": "fr-8-2",
+          "title": "Tell me about your trip",
+          "scenario": {
+            "setting": "Dinner at a friend's place",
+            "partner": "Antoine, a friend who loves travelling",
+            "role": "Ask about the learner's last trip; share a memory from Lisbon.",
+            "register": "informal",
+            "opener": "Ask the learner where they went on holiday."
+          },
+          "goals": [
+            { "id": "where", "text": "Say where you went", "userPatterns": ["je suis (alle|allee|parti|partie) (a|en|au|aux)", "j.?ai visite"] },
+            { "id": "how", "text": "Say how it was", "userPatterns": ["c.?etait (super|bien|genial|nul|beau|sympa|incroyable|magnifique|top)"] },
+            { "id": "ask", "text": "Ask about his travels", "userPatterns": ["(tu es deja|t.?es deja) (alle|parti)", "tu as deja (visite|ete)", "(ou|ou est.?ce que) (tu es|t.?es) (alle|parti)"] }
+          ],
+          "vocab": [
+            { "term": "Je suis parti(e) en Italie", "gloss": "I went to Italy" },
+            { "term": "pendant une semaine", "gloss": "for a week" },
+            { "term": "C'était magnifique", "gloss": "It was beautiful" },
+            { "term": "Tu es déjà allé à… ?", "gloss": "Have you ever been to…?" },
+            { "term": "on a mangé", "gloss": "we ate" }
+          ],
+          "phrases": ["Je suis allée au Portugal en mai.", "C'était magnifique !", "Tu es déjà allé au Canada ?"]
+        }
+      ]
+    }
+  ]
+}
