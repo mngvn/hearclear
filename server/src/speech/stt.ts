@@ -18,7 +18,8 @@ export interface SttStream {
 
 export interface SttProvider {
   readonly name: string;
-  start(locale: string, onPartial: (text: string) => void): SttStream;
+  /** `sessionId` lets stateful providers (the mock) keep per-conversation state. */
+  start(locale: string, onPartial: (text: string) => void, sessionId?: string): SttStream;
 }
 
 // ---------- Azure ----------
@@ -106,15 +107,15 @@ export class AzureStt implements SttProvider {
 const MOCK_LINES: Record<string, string[]> = {
   fr: [
     "Bonjour ! Je voudrais un café, s'il vous plaît.",
-    'Euh… sur place, euh… merci.',
-    'Voilà. Comment tu t’appelles ?',
+    'Euh… je m’appelle Alex. Et toi, comment tu t’appelles ?',
+    'Euh… tu viens d’où ?',
     'Je suis étudiant. Et toi, tu fais quoi ?',
     "L'addition, s'il vous plaît.",
   ],
   es: [
     '¡Hola! Quiero un café con leche, por favor.',
-    'Eh… para tomar aquí, eh… gracias.',
-    '¿Cómo te llamas?',
+    'Eh… me llamo Alex. ¿Y tú, cómo te llamas?',
+    'Eh… ¿de dónde eres?',
     'Soy estudiante. ¿Y tú, a qué te dedicas?',
     'La cuenta, por favor.',
   ],
@@ -126,11 +127,13 @@ const MOCK_LINES: Record<string, string[]> = {
  */
 export class MockStt implements SttProvider {
   readonly name = 'mock';
-  private counter = 0;
+  private counters = new Map<string, number>();
 
-  start(locale: string, onPartial: (text: string) => void): SttStream {
+  start(locale: string, onPartial: (text: string) => void, sessionId = 'default'): SttStream {
     const lines = MOCK_LINES[locale.slice(0, 2)] ?? MOCK_LINES.fr;
-    const line = lines[this.counter++ % lines.length];
+    const i = this.counters.get(sessionId) ?? 0;
+    this.counters.set(sessionId, i + 1);
+    const line = lines[i % lines.length];
     const tokens = line.split(' ');
     let samples = 0;
     let energy = 0;

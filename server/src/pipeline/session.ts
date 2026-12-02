@@ -112,7 +112,7 @@ export class ConversationSession {
     if (!this.spec) return;
     this.turn?.stt.abort();
     const locale = ACCENTS[this.spec.accent].locale;
-    const stt = this.deps.stt.start(locale, (text) => this.send({ type: 'partial_transcript', turnId, text }));
+    const stt = this.deps.stt.start(locale, (text) => this.send({ type: 'partial_transcript', turnId, text }), this.spec?.sessionId);
     this.turn = { id: turnId, stt, pcm: [], samples: 0 };
   }
 
