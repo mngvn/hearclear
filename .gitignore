@@ -1,0 +1,13 @@
+node_modules/
+.expo/
+dist/
+web-build/
+*.log
+.env
+.env.local
+server/.env
+coverage/
+test-results/
+playwright-report/
+.DS_Store
+expo-env.d.ts
