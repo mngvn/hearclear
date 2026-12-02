@@ -1,10 +1,15 @@
-import { clamp, words } from './text';
+import { clamp, normalize, words } from './text';
 import type { Correction, Lang } from './types';
 
 const FILLERS: Record<Lang, Set<string>> = {
   fr: new Set(['euh', 'heu', 'hum', 'hmm', 'mmm', 'bah', 'ben', 'uh', 'um', 'erm']),
   es: new Set(['eh', 'ehm', 'em', 'este', 'mmm', 'hmm', 'uh', 'um', 'erm']),
 };
+
+/** True for hesitation sounds ("euh", "eh"…): judged as fluency, never as pronunciation. */
+export function isFiller(lang: Lang, word: string): boolean {
+  return FILLERS[lang].has(normalize(word).replace(/[^a-z]/g, ''));
+}
 
 const CONNECTORS: Record<Lang, string> = {
   fr: '« alors… », « voyons… », « attends… »',

@@ -1,4 +1,5 @@
 // Scoring → feedback mapping. Deterministic and unit-tested; the tutor LLM builds on top.
+import { isFiller } from './fluency';
 import { IPA_SPELLING } from './ipa';
 import { normalize, clamp, words as toWords } from './text';
 import { articulationTip, CONTRASTIVE } from './tips';
@@ -32,6 +33,7 @@ export function pronunciationCandidates(
   const out: Correction[] = [];
 
   result.words.forEach((w, wi) => {
+    if (isFiller(lang, w.word)) return;
     const bad = w.phones.filter((p) => p.score < threshold);
     const worst = worstPhone(bad);
     if (!worst) return;

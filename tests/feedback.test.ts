@@ -42,6 +42,18 @@ describe('pronunciationCandidates', () => {
     expect(c.impact).toBeGreaterThan(0.7);
   });
 
+  it('never flags hesitation fillers as pronunciation errors', () => {
+    const r: PronunciationResult = {
+      engine: 'test',
+      overall: 50,
+      words: [{ word: 'Euh…', score: 20, phones: [ph('ø', 20, 'u')] }, ...tuAsTou.words],
+    };
+    const cs = pronunciationCandidates(r, 'fr');
+    expect(cs).toHaveLength(1);
+    expect(cs[0].targetIpa).toContain('ty');
+    expect(pronunciationCandidates({ ...r, words: [{ word: 'eh', score: 20, phones: [ph('e', 20, 'a')] }] }, 'es')).toEqual([]);
+  });
+
   it('ignores phones at or above the threshold', () => {
     const ok: PronunciationResult = { ...tuAsTou, words: [{ word: 'tu', score: 90, phones: [ph('t'), ph('y', 75)] }] };
     expect(pronunciationCandidates(ok, 'fr')).toEqual([]);

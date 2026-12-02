@@ -82,3 +82,19 @@ describe('wav + base64', () => {
     expect(bytesToBase64(new Uint8Array([104, 105]))).toBe('aGk=');
   });
 });
+
+describe('cropForPhrase', () => {
+  it('crops to the words of the phrase with padding, or returns everything', async () => {
+    const { cropForPhrase } = await import('../shared/pitch');
+    const s = new Float32Array(16000 * 3).map((_, i) => i);
+    const words = [
+      { word: 'Bonjour', startMs: 0, endMs: 500 },
+      { word: 'tu', startMs: 1000, endMs: 1200 },
+      { word: "t'appelles", startMs: 1200, endMs: 1800 },
+    ];
+    const c = cropForPhrase(s, 16000, words, "Tu t'appelles ?", 100);
+    expect(c[0]).toBe(16000 * 0.9);
+    expect(c.length).toBe(16000 * 1.0);
+    expect(cropForPhrase(s, 16000, words, 'merci')).toBe(s);
+  });
+});

@@ -124,3 +124,29 @@ export function contourDistance(a: Array<number | null>, b: Array<number | null>
   }
   return n ? sum / n : null;
 }
+
+/**
+ * Cut the part of a turn recording that covers `phrase`, using word timings from STT.
+ * Falls back to the whole recording when the words can't be located.
+ */
+export function cropForPhrase(
+  samples: Float32Array,
+  sampleRate: number,
+  words: Array<{ word: string; startMs: number; endMs: number }>,
+  phrase: string,
+  padMs = 80,
+): Float32Array {
+  const norm = (s: string) =>
+    s
+      .normalize('NFD')
+      .replace(/[̀-ͯ]/g, '')
+      .toLowerCase()
+      .replace(/[^\p{L}\p{N}']+/gu, ' ')
+      .trim();
+  const target = new Set(norm(phrase).split(' ').filter(Boolean));
+  const idx = words.map((w, i) => (target.has(norm(w.word)) ? i : -1)).filter((i) => i >= 0);
+  if (!idx.length) return samples;
+  const start = Math.max(0, Math.floor(((words[idx[0]].startMs - padMs) / 1000) * sampleRate));
+  const end = Math.min(samples.length, Math.ceil(((words[idx[idx.length - 1]].endMs + padMs) / 1000) * sampleRate));
+  return end > start ? samples.slice(start, end) : samples;
+}
