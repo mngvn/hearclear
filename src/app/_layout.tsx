@@ -13,6 +13,7 @@ export default function RootLayout() {
             <Stack.Screen name="(tabs)" options={{ headerShown: false, title: 'HearClear' }} />
             <Stack.Screen name="conversation" options={{ title: 'Conversation' }} />
             <Stack.Screen name="transcript/[id]" options={{ title: 'Transcript' }} />
+            <Stack.Screen name="setup" options={{ title: 'Setup' }} />
           </Stack>
         </AppStateProvider>
       </ThemeProvider>

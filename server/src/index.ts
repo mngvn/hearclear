@@ -7,32 +7,50 @@ import { pronunciationCandidates, prioritizeCorrections } from '../../shared/fee
 import { unknownPhoneCodes } from '../../shared/ipa';
 import type { ClientMessage, ProviderInfo, ScoreRequest, ScoreResponse, TtsRequest } from '../../shared/protocol';
 import { ttsCost } from '../../shared/cost';
+import { dirname, join } from 'node:path';
+import { fileURLToPath } from 'node:url';
 import { base64ToBytes } from '../../shared/wav';
-import { config } from './config';
+import { config, reloadConfig } from './config';
 import { createLlmProvider } from './llm';
 import { ConversationSession, errorText } from './pipeline/session';
+import { handleSetup } from './setup/routes';
 import { createPronunciation, createStt, createTts } from './speech';
 
-const llm = createLlmProvider();
-const stt = createStt();
-const tts = createTts();
-const pronunciation = createPronunciation();
-
-const providers: ProviderInfo = {
-  llm: llm.name,
-  stt: stt.name,
-  tts: tts.name,
-  pronunciation: pronunciation.name,
-  mock: [llm.name, stt.name, tts.name, pronunciation.name].some((n) => n === 'mock'),
-};
-
+const SERVER_DIR = join(dirname(fileURLToPath(import.meta.url)), '..');
 const log = (...args: unknown[]) => console.log(new Date().toISOString(), ...args);
+
+// Rebuilt when the setup wizard saves; conversations already open keep the ones they started with.
+let llm = createLlmProvider();
+let stt = createStt();
+let tts = createTts();
+let pronunciation = createPronunciation();
+let providers = providerInfo();
+
+function providerInfo(): ProviderInfo {
+  return {
+    llm: llm.name,
+    stt: stt.name,
+    tts: tts.name,
+    pronunciation: pronunciation.name,
+    mock: [llm.name, stt.name, tts.name, pronunciation.name].some((n) => n === 'mock'),
+  };
+}
+
+function rebuildProviders() {
+  reloadConfig();
+  llm = createLlmProvider();
+  stt = createStt();
+  tts = createTts();
+  pronunciation = createPronunciation();
+  providers = providerInfo();
+  log('providers:', providers);
+}
 
 function cors(req: IncomingMessage, res: ServerResponse) {
   const origin = req.headers.origin;
   const allowed = config.allowedOrigins.includes('*') || (origin && config.allowedOrigins.includes(origin));
   if (allowed) res.setHeader('Access-Control-Allow-Origin', origin ?? '*');
-  res.setHeader('Access-Control-Allow-Headers', 'Content-Type');
+  res.setHeader('Access-Control-Allow-Headers', 'Content-Type, X-HearClear-Setup');
   res.setHeader('Access-Control-Allow-Methods', 'GET, POST, OPTIONS');
 }
 
@@ -75,7 +93,18 @@ const server = createServer(async (req, res) => {
       res.end(Buffer.from(audio.audio));
       return;
     }
+    if (
+      await handleSetup(req, res, {
+        envPath: join(SERVER_DIR, '.env'),
+        examplePath: join(SERVER_DIR, '.env.example'),
+        onSaved: rebuildProviders,
+        log,
+      })
+    ) {
+      return;
+    }
     if (req.method === 'POST' && req.url === '/api/score') {
+      if (pronunciation.name === 'off') return json(res, 409, { error: 'Pronunciation scoring is off. Turn it on in Setup.' });
       const body = await readJson<ScoreRequest>(req);
       if (!body.audio || !body.text || !ACCENTS[body.accent]) {
         return json(res, 400, { error: 'audio, text and a valid accent are required' });
@@ -149,5 +178,5 @@ wss.on('connection', (ws) => {
 server.listen(config.port, config.host, () => {
   log(`HearClear server on http://${config.host}:${config.port}`);
   log('providers:', providers);
-  if (providers.mock) log('Some providers are mocks — set API keys in server/.env for real speech and replies.');
+  if (providers.mock) log('Some providers are mocks: open the app and go to Settings → Set up (free keys), or edit server/.env.');
 });

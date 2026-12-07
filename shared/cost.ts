@@ -21,6 +21,8 @@ export interface LlmUsage {
   outputTokens: number;
   cacheReadTokens?: number;
   cacheWriteTokens?: number;
+  /** Set by providers that price themselves (free tiers, local models): overrides the price table. */
+  costUsd?: number;
 }
 
 export interface SpeechPrices {
@@ -39,6 +41,7 @@ export const DEFAULT_SPEECH_PRICES: SpeechPrices = {
 };
 
 export function llmCost(u: LlmUsage, prices: Record<string, LlmPrice> = LLM_PRICES): number {
+  if (u.costUsd !== undefined) return u.costUsd;
   const p = prices[u.model] ?? LLM_PRICES['claude-opus-5-5'];
   return (
     (u.inputTokens * p.input +

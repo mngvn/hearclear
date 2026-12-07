@@ -1,3 +1,4 @@
+import { router } from 'expo-router';
 import { useEffect, useState } from 'react';
 import { Switch, View } from 'react-native';
 import { ACCENTS, ACCENTS_BY_LANG, LANG_LABEL } from '../../../shared/accents';
@@ -101,6 +102,9 @@ export default function SettingsScreen() {
       <Card>
         <T weight="700">Server</T>
         <T size={12} tone="secondary">{health}</T>
+        <Row>
+          <Button small kind="secondary" label="Set up AI providers (free keys)" onPress={() => router.push('/setup')} testID="open-setup" />
+        </Row>
       </Card>
     </Screen>
   );

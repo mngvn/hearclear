@@ -93,6 +93,21 @@ export class SpeechaceEngine implements PronunciationEngine {
   }
 }
 
+// ---------- Off ----------
+
+/**
+ * No scoring (the free setup). The pipeline skips it and /api/score refuses. Feedback still covers
+ * grammar, vocabulary, formality and fluency; the tutor never invents pronunciation notes, since
+ * it may only report sounds the engine found.
+ */
+export class OffPronunciationEngine implements PronunciationEngine {
+  readonly name = 'off';
+
+  async score(): Promise<PronunciationResult> {
+    throw new Error('Pronunciation scoring is off. Turn it on in Setup.');
+  }
+}
+
 // ---------- Mock ----------
 
 /** Typical English-speaker substitutions, applied once per turn so feedback is exercised. */

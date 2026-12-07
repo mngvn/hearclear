@@ -53,6 +53,41 @@ export class AzureTts implements TtsProvider {
   }
 }
 
+// ---------- Edge Read Aloud (free, no key) ----------
+
+/**
+ * The same neural voices as Azure, through the Edge browser's Read Aloud service — free and
+ * keyless, but unofficial (docs/DECISIONS.md D13). One connection per chunk: requests on a
+ * shared connection are served one after another, and chunks are synthesized in parallel.
+ */
+export class EdgeTts implements TtsProvider {
+  readonly name = 'edge';
+  constructor(private voices: Partial<Record<AccentId, string>> = {}) {}
+
+  async synthesize(text: string, accent: AccentId, rate = 1, signal?: AbortSignal): Promise<TtsAudio> {
+    const { MsEdgeTTS, OUTPUT_FORMAT } = await import('msedge-tts');
+    const voice = this.voices[accent] || ACCENTS[accent].ttsVoice;
+    const tts = new MsEdgeTTS();
+    try {
+      await tts.setMetadata(voice, OUTPUT_FORMAT.AUDIO_24KHZ_48KBITRATE_MONO_MP3);
+      const pct = Math.round((rate - 1) * 100);
+      const { audioStream } = tts.toStream(escapeXml(text), pct ? { rate: `${pct}%` } : undefined);
+      const chunks: Buffer[] = [];
+      await new Promise<void>((resolve, reject) => {
+        signal?.addEventListener('abort', () => reject(new Error('aborted')), { once: true });
+        audioStream.on('data', (d: Buffer) => chunks.push(d));
+        audioStream.on('close', () => resolve());
+        audioStream.on('error', reject);
+      });
+      const audio = Buffer.concat(chunks);
+      if (!audio.length) throw new Error('Edge voice returned no audio');
+      return { audio: new Uint8Array(audio.buffer, audio.byteOffset, audio.byteLength), mime: 'audio/mpeg' };
+    } finally {
+      tts.close();
+    }
+  }
+}
+
 // ---------- Mock ----------
 
 /**

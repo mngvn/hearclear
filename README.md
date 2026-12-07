@@ -7,10 +7,21 @@ mouth/tongue tip), grammar, vocabulary, formality (tu/vous, tú/usted) and fluen
 fillers). Each pronunciation correction has native audio at 1× and 0.75×, a pitch overlay
 of your curve against the native one, and **Try again**, which re-scores just that phrase.
 
-Around the conversation there's a Duolingo-style layer: a hand-written path of 8 units per
+Around the conversation there's a Duolingo-style layer: a hand-written path of 9 units per
 language, guided lessons with mini-goals detected live, role-play, free chat, XP, levels,
 streaks, a daily goal, searchable transcripts with inline corrections, and a cost meter per
 session and per day.
+
+**Out there** takes it off the screen: conversation groups, book clubs and language exchanges
+(with searches near your city, and the Twin Cities' own groups), plus podcasts, video and
+reading at your level, with links checked. The last unit, *Dans la vraie vie / En la vida
+real*, rehearses a first conversation group, a book club and a language-exchange call.
+
+**It runs free.** A setup wizard in the app (Settings → *Set up AI providers*) needs one free
+Groq key for the brain and the ears, uses free neural voices, and turns paid pronunciation
+scoring off. It can also run the brain on your own graphics card with Ollama. See
+[docs/MAKING-THE-PARTNER-BETTER.md](docs/MAKING-THE-PARTNER-BETTER.md) for how to make the
+partner improve over time without paying for it.
 
 Target accents: **Paris / Québec** for French, **Spain / Mexico** for Spanish. The accent
 picks both the scoring dialect and the partner's voice.
@@ -28,6 +39,11 @@ npm run dev                             # server on :8787 + Expo web on :8081
 
 Open http://localhost:8081, pick a lesson and press **Start talking**. Then just talk: the
 turn ends when you pause (700 ms by default, adjustable in Settings).
+
+To leave practice mode, tap **Set up for free** on the Learn tab (or Settings → *Set up AI
+providers*). The quick path is: open Groq, create a free key, paste it, press **Test & save**.
+The wizard checks the key with a real request and writes it to `server/.env`. The server
+switches providers without a restart, and keys are never sent back to the app.
 
 With no keys, every provider runs as an offline **mock**, and the dev overlay shows
 "MOCK MODE". The mock speech-to-text replays scripted learner lines, the mock TTS hums, and
@@ -50,7 +66,13 @@ is shipped to the client.
 | `LLM_MODEL_PARTNER`, `LLM_MODEL_TUTOR` | | default `claude-opus-5-5` |
 | `LLM_EFFORT_PARTNER`, `LLM_EFFORT_TUTOR` | | default `low` (keeps first-token latency down) |
 | `TTS_VOICE_FR_FR`, `TTS_VOICE_FR_CA`, `TTS_VOICE_ES_ES`, `TTS_VOICE_ES_MX` | | default Denise, Sylvie, Elvira, Dalia |
-| `LLM_PROVIDER`, `STT_PROVIDER`, `TTS_PROVIDER`, `PRONUNCIATION_PROVIDER` | | force `mock` even when a key is set |
+| `LLM_PROVIDER=openai`, `LLM_BASE_URL`, `LLM_API_KEY`, `LLM_PRESET` | partner + tutor via any OpenAI-compatible API | Groq, Gemini, Mistral, OpenRouter, Ollama, LM Studio… (the wizard sets these) |
+| `LLM_REASONING_EFFORT`, `LLM_PRICE_INPUT_PER_M`, `LLM_PRICE_OUTPUT_PER_M` | | `low` for Gemini; prices default to 0 (free) |
+| `STT_PROVIDER=openai`, `STT_BASE_URL`, `STT_API_KEY`, `STT_MODEL` | Whisper speech recognition | Groq's free `whisper-large-v3-turbo`, or a local server |
+| `TTS_PROVIDER=edge` | free neural voices, no key | Edge Read Aloud; unofficial (D13) |
+| `PRONUNCIATION_PROVIDER=off` | no phoneme scoring | grammar/vocab/formality/fluency feedback still works |
+| `LLM_PROVIDER`, `STT_PROVIDER`, `TTS_PROVIDER`, `PRONUNCIATION_PROVIDER` | | force a provider, e.g. `mock` even when a key is set |
+| `SETUP_WIZARD=off` | | makes the in-app wizard read-only |
 | `PRICE_STT_PER_HOUR`, `PRICE_TTS_PER_M_CHARS`, `SPEECHACE_COST_PER_CALL` | cost meter | USD; set to your contract prices |
 | `PORT`, `HOST`, `ALLOWED_ORIGINS` | | default `8787`, `127.0.0.1`, `*` |
 
@@ -90,13 +112,17 @@ mic ─► VAD (client) ─► PCM16 16 kHz over WebSocket ─► server
 
 ```
 shared/       pure TypeScript used by app and server: feedback mapping, goals, XP/streak,
-              VAD, pitch (YIN), sentence chunker, IPA tables, articulation tips, cost, protocol
-server/       Node proxy: /ws conversation pipeline, /api/tts, /api/score, /health
+              VAD, pitch (YIN), sentence chunker, IPA tables, articulation tips, cost, protocol,
+              setup.ts (the wizard's providers and model ranking), resources.ts (Out there links)
+server/       Node proxy: /ws conversation pipeline, /api/tts, /api/score, /api/setup*, /health
   prompts/    partner.md, tutor.md (version-controlled system prompts)
-  src/llm/    LlmProvider: anthropic.ts, mock.ts
-  src/speech/ SttProvider, TtsProvider (Azure, mock), PronunciationEngine (Speechace, mock)
+  src/llm/    LlmProvider: anthropic.ts, openai-compat.ts, mock.ts
+  src/speech/ SttProvider (Azure, Whisper API, mock), TtsProvider (Azure, Edge, mock),
+              PronunciationEngine (Speechace, off, mock)
+  src/setup/  the wizard's routes and the server/.env editor
 curriculum/   fr.json, es.json: units → lessons → scenario, goals, vocab, phrases
-src/          Expo Router app: (tabs) Learn / Practice / History / Settings, conversation, transcript
+src/          Expo Router app: (tabs) Learn / Practice / Out there / History / Settings,
+              conversation, transcript, setup
 tests/        Vitest suites for the shared logic
 docs/         PLAN.md (architecture, data model, build order), DECISIONS.md
 ```

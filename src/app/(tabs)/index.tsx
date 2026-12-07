@@ -1,13 +1,35 @@
 // Learn: the lesson path (skill tree) for the current language.
 import { router } from 'expo-router';
+import { useEffect, useState } from 'react';
 import { Pressable, StyleSheet, View } from 'react-native';
 import { flattenLessons } from '../../../shared/curriculum';
 import { isUnlocked } from '../../../shared/progress';
 import { LangSwitch } from '@/components/lang-switch';
 import { StatsHeader } from '@/components/stats-header';
-import { Card, Screen, T } from '@/components/ui';
+import { Button, Card, Screen, T } from '@/components/ui';
 import { Radius, Spacing, useColors } from '@/constants/theme';
 import { CURRICULA, useAppState } from '@/lib/app-state';
+import { getSetup, needsSetup } from '@/lib/setup-api';
+
+/** Shown while the brain or the ears are still scripted: one tap to the free setup. */
+function SetupBanner() {
+  const [show, setShow] = useState(false);
+  useEffect(() => {
+    getSetup()
+      .then((s) => setShow(needsSetup(s)))
+      .catch(() => setShow(false));
+  }, []);
+  if (!show) return null;
+  return (
+    <Card>
+      <T weight="700">You're in practice mode</T>
+      <T size={13} tone="secondary">
+        Replies are scripted and your voice isn't really heard yet. Free AI takes about two minutes to set up.
+      </T>
+      <Button label="Set up for free" onPress={() => router.push('/setup')} testID="setup-banner" />
+    </Card>
+  );
+}
 
 export default function LearnScreen() {
   const { settings, progress } = useAppState();
@@ -18,6 +40,7 @@ export default function LearnScreen() {
   return (
     <Screen>
       <T size={26} weight="700">HearClear</T>
+      <SetupBanner />
       <LangSwitch />
       <StatsHeader />
       {curriculum.units.map((unit, ui) => (

@@ -446,6 +446,89 @@
           "phrases": ["Fui a Portugal en mayo.", "¡Fue increíble!", "¿Has estado en Canadá?"]
         }
       ]
+    },
+    {
+      "id": "es-u9",
+      "title": "En la vida real",
+      "level": "A2",
+      "description": "Rehearse going out to practise: a conversation group, a book club, a language exchange.",
+      "lessons": [
+        {
+          "id": "es-9-1",
+          "title": "Your first intercambio",
+          "scenario": {
+            "setting": "A Saturday-morning Spanish conversation table at a café on Lake Street, Minneapolis",
+            "partner": "Daniela, 34, from Guadalajara, who organises the group",
+            "role": "Welcome the newcomer: ask their name, their level and why they learn Spanish; answer their questions about you.",
+            "register": "informal",
+            "opener": "Welcome the learner to the table and ask them to introduce themselves."
+          },
+          "goals": [
+            { "id": "introduce", "text": "Introduce yourself", "userPatterns": ["(me llamo|mi nombre es)", "\\bsoy de\\b", "\\bvivo en\\b"] },
+            { "id": "level-why", "text": "Say your level and why you're learning", "userPatterns": ["(soy|estoy) principiante", "hablo (un poco|un poquito|poco|muy poco)", "mi nivel", "(aprendo|estudio|estoy aprendiendo|estoy estudiando) (el )?espanol", "llevo .*(aprendiendo|estudiando)", "porque (quiero|me gusta|me encanta|mi |mis |tengo|trabajo|es)", "para (viajar|mi trabajo|el trabajo|hablar con)", "por (mi )?trabajo"] },
+            { "id": "ask-back", "text": "Ask someone a question back", "userPatterns": ["\\by (tu|usted)\\b", "(de donde|donde) (eres|vives|es usted|vive)", "(por que|desde cuando) (aprendes|estudias|hablas|vives)", "(a que te dedicas|a que se dedica)", "\\btu (eres|vives|hablas|trabajas)\\b"] }
+          ],
+          "vocab": [
+            { "term": "Soy principiante", "gloss": "I'm a beginner" },
+            { "term": "Llevo seis meses aprendiendo español", "gloss": "I've been learning Spanish for six months" },
+            { "term": "para viajar / por mi trabajo", "gloss": "to travel / for my work" },
+            { "term": "¿Puedes repetir, por favor?", "gloss": "Can you say that again, please?" },
+            { "term": "más despacio", "gloss": "more slowly" },
+            { "term": "¿Y tú, de dónde eres?", "gloss": "And you, where are you from?" }
+          ],
+          "phrases": ["Hola, me llamo Sam y vivo en Saint Paul.", "Soy principiante, llevo seis meses aprendiendo español.", "Aprendo español para viajar a México.", "¿Y tú, de dónde eres?"]
+        },
+        {
+          "id": "es-9-2",
+          "title": "At the book club",
+          "scenario": {
+            "setting": "A monthly beginners' club de lectura in a library meeting room; this month everyone read El Principito",
+            "partner": "Javier, 52, a librarian from Madrid who runs the club",
+            "role": "Ask the learner what they read and what they thought of it; give your own opinion and react to theirs.",
+            "register": "informal",
+            "opener": "Greet the learner and ask what they read this month."
+          },
+          "goals": [
+            { "id": "what-read", "text": "Say what you read", "userPatterns": ["\\b(lei|he leido|estoy leyendo|termine|empece|acabo de leer)\\b"] },
+            { "id": "opinion", "text": "Say if you liked it, and one reason", "userPatterns": ["\\bme (gusto|encanto|ha gustado|ha encantado|gusta|encanta)\\b", "\\b(es|fue|era|me parecio|me parece|me ha parecido) (muy |un poco |bastante )?(bonito|bonita|triste|divertido|divertida|aburrido|aburrida|interesante|dificil|facil|largo|larga|precioso|preciosa|genial)\\b"] },
+            { "id": "ask-opinion", "text": "Ask another member's opinion", "userPatterns": ["\\by (a ti|a usted|tu|usted)\\b", "que (te|le) (parecio|parece|ha parecido)", "\\b(te|le) (gusto|ha gustado|gusta|encanto)\\b", "(tu|su) opinion", "que (piensas|opinas|piensa|opina)"] }
+          ],
+          "vocab": [
+            { "term": "Leí… / He leído…", "gloss": "I read…" },
+            { "term": "Me gustó mucho", "gloss": "I really liked it" },
+            { "term": "No me gustó mucho", "gloss": "I didn't like it much" },
+            { "term": "el personaje principal", "gloss": "the main character" },
+            { "term": "porque la historia es…", "gloss": "because the story is…" },
+            { "term": "¿Y a ti, qué te pareció?", "gloss": "And you, what did you think?" }
+          ],
+          "phrases": ["Este mes leí El Principito.", "Me gustó mucho porque la historia es muy bonita.", "El personaje principal es muy divertido.", "¿Y a ti, qué te pareció?"]
+        },
+        {
+          "id": "es-9-3",
+          "title": "A language-exchange call",
+          "scenario": {
+            "setting": "Your first video call with a partner you met on a language-exchange app",
+            "partner": "Andrea, 27, a graphic designer in Mexico City who is learning English",
+            "role": "Agree how to split the time between Spanish and English, chat a little, then set up the next call.",
+            "register": "informal",
+            "opener": "Say hello, say you are happy to talk, and ask how the learner wants to organise the call."
+          },
+          "goals": [
+            { "id": "split", "text": "Suggest splitting the time between the two languages", "userPatterns": ["(treinta|30|quince|15|veinte|20|diez|10) (minutos )?(en|de) (espanol|ingles)", "media hora (en|de) (espanol|ingles)", "(la mitad|mitad y mitad)", "en (espanol|ingles).*en (ingles|espanol)", "(primero|despues|luego) en (espanol|ingles)"] },
+            { "id": "corrections", "text": "Ask her to correct your mistakes", "userPatterns": ["(puedes|podrias|puede|podria) (corregirme|corregir)", "\\bme (corriges|corrijas|corrige)\\b", "corrigeme", "(mis|los) errores"] },
+            { "id": "next-time", "text": "Agree on a time to talk again", "userPatterns": ["(nos hablamos|hablamos|nos vemos|nos llamamos|platicamos|quedamos) .*(lunes|martes|miercoles|jueves|viernes|sabado|domingo|manana|proxima semana|semana que viene)", "\\ba las? (\\d+|una|dos|tres|cuatro|cinco|seis|siete|ocho|nueve|diez|once|doce)\\b", "la proxima (vez|semana)", "(el|este) (lunes|martes|miercoles|jueves|viernes|sabado|domingo) (por la|en la)"] }
+          ],
+          "vocab": [
+            { "term": "un intercambio de idiomas", "gloss": "a language exchange" },
+            { "term": "¿Hacemos media hora en español y media hora en inglés?", "gloss": "Shall we do half an hour in Spanish and half an hour in English?" },
+            { "term": "¿Me corriges si me equivoco?", "gloss": "Will you correct me if I make a mistake?" },
+            { "term": "¿Hablamos el sábado?", "gloss": "Shall we talk on Saturday?" },
+            { "term": "¿A qué hora te queda bien?", "gloss": "What time works for you?" },
+            { "term": "¡Perfecto, quedamos así!", "gloss": "Perfect, it's a deal!" }
+          ],
+          "phrases": ["¿Hacemos media hora en español y media hora en inglés?", "¿Me corriges si me equivoco?", "¿Hablamos el sábado a las diez?"]
+        }
+      ]
     }
   ]
 }

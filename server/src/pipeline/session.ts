@@ -207,11 +207,13 @@ export class ConversationSession {
     const fluency = analyzeFluency({ lang, transcript: text, pausesMs, speechMs });
 
     let pron: PronunciationResult | null = null;
-    try {
-      cost.scoringCalls++;
-      pron = await this.deps.pronunciation.score(wav, text, spec.accent, this.ac.signal);
-    } catch (e) {
-      this.log('pronunciation scoring failed', e);
+    if (this.deps.pronunciation.name !== 'off') {
+      try {
+        cost.scoringCalls++;
+        pron = await this.deps.pronunciation.score(wav, text, spec.accent, this.ac.signal);
+      } catch (e) {
+        this.log('pronunciation scoring failed', e);
+      }
     }
     const engine = pron ? pronunciationCandidates(pron, lang) : [];
 

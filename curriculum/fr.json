@@ -446,6 +446,89 @@
           "phrases": ["Je suis allée au Portugal en mai.", "C'était magnifique !", "Tu es déjà allé au Canada ?"]
         }
       ]
+    },
+    {
+      "id": "fr-u9",
+      "title": "Dans la vraie vie",
+      "level": "A2",
+      "description": "Rehearse going out to practise: a conversation group, a book club, a language exchange.",
+      "lessons": [
+        {
+          "id": "fr-9-1",
+          "title": "Your first conversation group",
+          "scenario": {
+            "setting": "A monthly French coffee morning (le p'tit déj) at the Alliance Française, croissants on the table",
+            "partner": "Claire, 45, from Lyon, who leads the group",
+            "role": "Welcome the newcomer: ask their name, their level and why they learn French; answer their questions about you.",
+            "register": "informal",
+            "opener": "Welcome the learner to the group and ask them to introduce themselves."
+          },
+          "goals": [
+            { "id": "introduce", "text": "Introduce yourself", "userPatterns": ["(je m.?appelle|moi c.?est|mon (nom|prenom) (c.?est|est))", "j.?habite (a|au|en|dans)", "je viens (de|du|des)"] },
+            { "id": "level-why", "text": "Say your level and why you're learning", "userPatterns": ["je suis (un |une )?(debutant|debutante)", "je parle (un peu|un petit peu|pas tres bien|pas bien)", "mon niveau", "(j.?apprends|j.?etudie) le francais", "parce que (j.?aime|je veux|je voudrais|ma |mon |mes |c.?est)", "pour (voyager|mon travail|le travail|ma famille|parler)"] },
+            { "id": "ask-back", "text": "Ask someone a question back", "userPatterns": ["et (toi|vous)", "(tu|vous) (viens|venez|habites|habitez|parles|parlez|travailles|travaillez) ", "(d.?ou|ou) (tu|vous|est.?ce que)", "(pourquoi|depuis quand) (tu|vous|est.?ce que)", "qu.?est.?ce que (tu|vous) fai"] }
+          ],
+          "vocab": [
+            { "term": "Je suis débutant(e)", "gloss": "I'm a beginner" },
+            { "term": "J'apprends le français depuis six mois", "gloss": "I've been learning French for six months" },
+            { "term": "pour voyager / pour mon travail", "gloss": "to travel / for my work" },
+            { "term": "Vous pouvez répéter, s'il vous plaît ?", "gloss": "Could you say that again, please?" },
+            { "term": "plus lentement", "gloss": "more slowly" },
+            { "term": "Et toi, tu viens d'où ?", "gloss": "And you, where are you from?" }
+          ],
+          "phrases": ["Bonjour, je m'appelle Sam, j'habite à Saint Paul.", "Je suis débutant, j'apprends le français depuis six mois.", "J'apprends le français pour voyager au Québec.", "Et toi, tu viens d'où ?"]
+        },
+        {
+          "id": "fr-9-2",
+          "title": "At the book club",
+          "scenario": {
+            "setting": "The monthly beginners' book club in the Alliance Française gallery; this month everyone read Le Petit Prince",
+            "partner": "Marc, 62, a retired teacher from Montréal who runs the club",
+            "role": "Ask the learner what they read and what they thought of it; give your own opinion and react to theirs.",
+            "register": "informal",
+            "opener": "Greet the learner and ask what they read this month."
+          },
+          "goals": [
+            { "id": "what-read", "text": "Say what you read", "userPatterns": ["j.?ai (lu|commence|fini|termine)", "je (lis|relis)", "je suis en train de lire"] },
+            { "id": "opinion", "text": "Say if you liked it, and one reason", "userPatterns": ["j.?ai (bien |beaucoup |vraiment |pas mal )?(aime|adore|deteste)", "je n.?ai pas (trop |beaucoup |vraiment )?aime", "(c.?etait|c.?est|il est|elle est|l.?histoire est) (tres |un peu |trop |assez )?(super|bien|genial|beau|belle|triste|drole|difficile|facile|long|longue|ennuyeux|interessant|magnifique|poetique)"] },
+            { "id": "ask-opinion", "text": "Ask another member's opinion", "userPatterns": ["et (toi|vous)", "(tu|vous) en (as |avez )?(pense|penses|pensez)", "(tu|vous|t.?as) (as |avez )?(bien )?aime", "(ton|votre) (avis|opinion)", "c.?etait comment pour (toi|vous)"] }
+          ],
+          "vocab": [
+            { "term": "J'ai lu…", "gloss": "I read…" },
+            { "term": "J'ai bien aimé", "gloss": "I quite liked it" },
+            { "term": "Je n'ai pas trop aimé", "gloss": "I didn't really like it" },
+            { "term": "le personnage principal", "gloss": "the main character" },
+            { "term": "parce que l'histoire est…", "gloss": "because the story is…" },
+            { "term": "Qu'est-ce que tu en penses ?", "gloss": "What do you think of it?" }
+          ],
+          "phrases": ["Ce mois-ci, j'ai lu Le Petit Prince.", "J'ai bien aimé, parce que l'histoire est belle.", "Le personnage principal est drôle.", "Et toi, qu'est-ce que tu en penses ?"]
+        },
+        {
+          "id": "fr-9-3",
+          "title": "A language-exchange call",
+          "scenario": {
+            "setting": "Your first video call with a partner you met on a language-exchange app",
+            "partner": "Élodie, 31, a nurse in Bordeaux who is learning English",
+            "role": "Agree how to split the time between French and English, chat a little, then set up the next call.",
+            "register": "informal",
+            "opener": "Say hello, say you are happy to talk, and ask how the learner wants to organise the call."
+          },
+          "goals": [
+            { "id": "split", "text": "Suggest splitting the time between the two languages", "userPatterns": ["(trente|30|quinze|15|vingt|20|dix|10) minutes (en|de) (francais|anglais)", "demi.?heure (en|de) (francais|anglais)", "(la )?moitie", "en (francais|anglais).*en (anglais|francais)", "(d.?abord|apres|ensuite|puis) en (francais|anglais)", "on (partage|divise) le temps"] },
+            { "id": "corrections", "text": "Ask her to correct your mistakes", "userPatterns": ["(tu peux|vous pouvez|peux.?tu|pouvez.?vous) me corriger", "corrige.?moi", "(mes|les) (erreurs|fautes)"] },
+            { "id": "next-time", "text": "Agree on a time to talk again", "userPatterns": ["on (se parle|se reparle|s.?appelle|se rappelle|se voit|peut se parler)", "\\b(a|vers) (\\d+|une|deux|trois|quatre|cinq|six|sept|huit|neuf|dix|onze|douze)\\s*h", "\\b(a|vers) midi", "la (semaine prochaine|prochaine fois)", "(lundi|mardi|mercredi|jeudi|vendredi|samedi|dimanche) prochain", "(c.?est bon|d.?accord|ca marche|parfait) pour (lundi|mardi|mercredi|jeudi|vendredi|samedi|dimanche|demain)"] }
+          ],
+          "vocab": [
+            { "term": "un échange linguistique", "gloss": "a language exchange" },
+            { "term": "trente minutes en français, puis trente en anglais", "gloss": "thirty minutes in French, then thirty in English" },
+            { "term": "Tu peux me corriger ?", "gloss": "Can you correct me?" },
+            { "term": "On se reparle samedi ?", "gloss": "Shall we talk again on Saturday?" },
+            { "term": "à dix heures", "gloss": "at ten o'clock" },
+            { "term": "Ça marche !", "gloss": "Sounds good!" }
+          ],
+          "phrases": ["On fait trente minutes en français et trente minutes en anglais ?", "Tu peux me corriger quand je fais une faute ?", "On se reparle samedi à dix heures ?"]
+        }
+      ]
     }
   ]
 }
