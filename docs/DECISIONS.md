@@ -136,3 +136,45 @@ learner lines and the mock TTS hums.
   without goals, guided mode adds the goals and goal detection.
 - Cost meter prices are list-price estimates from env (see `server/.env.example`); the
   server reports the cost of each call, the client sums per session and per local day.
+
+## D13. A free setup: OpenAI-compatible brains, Whisper ears, Edge voices, scoring off
+
+**Requirement (Dec 2026):** set the app up with free keys and models through a simple wizard.
+
+- **Brain**: one `OpenAiCompatProvider` (`server/src/llm/openai-compat.ts`) instead of a class
+  per vendor. Groq, Google Gemini (its `/v1beta/openai` endpoint), Mistral, OpenRouter, Ollama
+  and LM Studio all speak `/chat/completions`. The partner streams over SSE; the tutor asks
+  for `response_format: json_object` with the schema in the prompt, and the reply is parsed
+  defensively (fences, `<think>` blocks). A 400 naming an optional field (`response_format`,
+  `stream_options`, `reasoning_effort`) is retried once without it. Models are picked from the
+  provider's live `/models` list by preset rules (`shared/setup.ts`), never hard-coded, so a
+  retired model doesn't break setup.
+- **Ears**: `WhisperApiStt` sends the turn's audio when the VAD ends it, so there are no live
+  captions while you speak. Groq's `whisper-large-v3-turbo` answers in a fraction of a second.
+  Whisper's subtitle-credit hallucinations on silence ("Sous-titres réalisés par… Amara.org")
+  are stripped.
+- **Voice**: `EdgeTts`, the same Microsoft neural voices as Azure through the Edge browser's
+  Read Aloud service (the `msedge-tts` package). It's free and needs no key, but it's
+  **unofficial**: Microsoft has changed its handshake before, and could stop it. Azure's free
+  F0 tier (0.5 M characters a month) is the official fallback. One connection per chunk,
+  because requests on a shared connection are served one at a time. Measured from this PC:
+  0.8–1.5 s per chunk.
+- **Pronunciation**: `off`. No free hosted engine returns the produced phone for fr/es (D1).
+  The pipeline skips scoring, `/api/score` answers 409, and the tutor already drops
+  pronunciation notes the engine didn't find.
+- **Cost meter**: free providers cost $0 (`LlmUsage.costUsd`; speech prices default to 0
+  unless the provider is Azure or Speechace).
+
+**The wizard** (`server/src/setup/routes.ts`, `src/app/setup.tsx`) tests each key with a real
+request, then writes `server/.env` (comments and order kept) and rebuilds the providers
+without a restart. Safety:
+- keys are never returned;
+- changes are accepted only from localhost or the machine's own tailnet (the `Origin` check);
+- a stored key is only re-sent to the address it was saved for;
+- `SETUP_WIZARD=off` makes the wizard read-only.
+
+**Measured on this PC** (Ollama gemma3:12b + Edge, scripted ears): first audio 1.2 s after the
+turn ended, model already loaded; the first request after a pause loads the model (~15 s).
+
+**Undo**: put the keys back in `server/.env` by hand; with `ANTHROPIC_API_KEY` set and no
+`LLM_PROVIDER`, the app behaves exactly as before.

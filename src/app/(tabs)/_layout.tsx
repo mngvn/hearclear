@@ -27,6 +27,9 @@ export default function TabLayout() {
         <TabTrigger name="practice" href="/practice" asChild>
           <TabButton label="Practice" icon="💬" />
         </TabTrigger>
+        <TabTrigger name="explore" href="/explore" asChild>
+          <TabButton label="Out there" icon="🌍" />
+        </TabTrigger>
         <TabTrigger name="history" href="/history" asChild>
           <TabButton label="History" icon="📜" />
         </TabTrigger>

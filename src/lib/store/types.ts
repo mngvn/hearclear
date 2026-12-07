@@ -10,6 +10,8 @@ export interface Settings {
   sensitivity: number;
   devOverlay: boolean;
   dailyGoal: number;
+  /** Where to look for conversation groups and book clubs (Out there tab), e.g. "Minneapolis, MN". */
+  city: string;
 }
 
 export const DEFAULT_SETTINGS: Settings = {
@@ -20,6 +22,7 @@ export const DEFAULT_SETTINGS: Settings = {
   sensitivity: 55,
   devOverlay: true,
   dailyGoal: 3,
+  city: '',
 };
 
 export interface SessionRecord {
