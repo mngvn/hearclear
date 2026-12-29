@@ -1,7 +1,7 @@
 // HearClear API proxy: holds the API keys, serves the conversation WebSocket and two REST routes.
 import { createServer, type IncomingMessage, type ServerResponse } from 'node:http';
 import { WebSocketServer } from 'ws';
-import { ACCENTS } from '../../shared/accents';
+import { ACCENTS, isAccent } from '../../shared/accents';
 import { addCost, zeroCost } from '../../shared/cost';
 import { pronunciationCandidates, prioritizeCorrections } from '../../shared/feedback';
 import { unknownPhoneCodes } from '../../shared/ipa';
@@ -12,6 +12,7 @@ import { fileURLToPath } from 'node:url';
 import { base64ToBytes } from '../../shared/wav';
 import { config, reloadConfig } from './config';
 import { createLlmProvider } from './llm';
+import { originAllowed } from './origin';
 import { ConversationSession, errorText } from './pipeline/session';
 import { handleSetup } from './setup/routes';
 import { createPronunciation, createStt, createTts } from './speech';
@@ -46,12 +47,26 @@ function rebuildProviders() {
   log('providers:', providers);
 }
 
-function cors(req: IncomingMessage, res: ServerResponse) {
+/** Sets the CORS headers; false for a web page that may not use this server. */
+function cors(req: IncomingMessage, res: ServerResponse): boolean {
   const origin = req.headers.origin;
-  const allowed = config.allowedOrigins.includes('*') || (origin && config.allowedOrigins.includes(origin));
-  if (allowed) res.setHeader('Access-Control-Allow-Origin', origin ?? '*');
+  res.setHeader('Vary', 'Origin');
+  if (!origin) return true;
+  if (!originAllowed(origin, req.headers.host, config.allowedOrigins)) return false;
+  res.setHeader('Access-Control-Allow-Origin', origin);
   res.setHeader('Access-Control-Allow-Headers', 'Content-Type, X-HearClear-Setup');
   res.setHeader('Access-Control-Allow-Methods', 'GET, POST, OPTIONS');
+  return true;
+}
+
+/** A request that is the caller's mistake: answered with its own status, not a 500. */
+class RequestError extends Error {
+  constructor(
+    readonly status: number,
+    message: string,
+  ) {
+    super(message);
+  }
 }
 
 async function readJson<T>(req: IncomingMessage, limit = 8_000_000): Promise<T> {
@@ -59,11 +74,20 @@ async function readJson<T>(req: IncomingMessage, limit = 8_000_000): Promise<T> 
   let size = 0;
   for await (const c of req) {
     size += (c as Buffer).length;
-    if (size > limit) throw new Error('Request too large');
+    if (size > limit) throw new RequestError(413, 'Request too large');
     chunks.push(c as Buffer);
   }
-  return JSON.parse(Buffer.concat(chunks).toString('utf8')) as T;
+  let body: unknown;
+  try {
+    body = JSON.parse(Buffer.concat(chunks).toString('utf8'));
+  } catch {
+    throw new RequestError(400, 'The request body is not JSON');
+  }
+  if (!body || typeof body !== 'object') throw new RequestError(400, 'The request body is not a JSON object');
+  return body as T;
 }
+
+const isText = (v: unknown): v is string => typeof v === 'string' && v !== '';
 
 function json(res: ServerResponse, status: number, body: unknown) {
   res.writeHead(status, { 'Content-Type': 'application/json' });
@@ -71,7 +95,12 @@ function json(res: ServerResponse, status: number, body: unknown) {
 }
 
 const server = createServer(async (req, res) => {
-  cors(req, res);
+  // Refused outright, not just left without CORS headers: those only stop the page from reading
+  // the answer, and by then the request has been carried out and paid for.
+  if (!cors(req, res)) {
+    json(res, 403, { error: 'This website may not use the HearClear server (see ALLOWED_ORIGINS).' });
+    return;
+  }
   if (req.method === 'OPTIONS') {
     res.writeHead(204).end();
     return;
@@ -83,12 +112,13 @@ const server = createServer(async (req, res) => {
     }
     if (req.method === 'POST' && req.url === '/api/tts') {
       const body = await readJson<TtsRequest>(req);
-      if (!body.text || !ACCENTS[body.accent]) return json(res, 400, { error: 'text and a valid accent are required' });
-      const rate = Math.min(1.5, Math.max(0.5, body.rate ?? 1));
-      const audio = await tts.synthesize(body.text.slice(0, 400), body.accent, rate);
+      if (!isText(body.text) || !isAccent(body.accent)) return json(res, 400, { error: 'text and a valid accent are required' });
+      const text = body.text.slice(0, 400);
+      const rate = Math.min(1.5, Math.max(0.5, Number(body.rate ?? 1) || 1));
+      const audio = await tts.synthesize(text, body.accent, rate);
       res.writeHead(200, {
         'Content-Type': audio.mime,
-        'X-Cost-Usd': String(ttsCost(body.text.length, config.prices)),
+        'X-Cost-Usd': String(ttsCost(text.length, config.prices)),
       });
       res.end(Buffer.from(audio.audio));
       return;
@@ -106,7 +136,7 @@ const server = createServer(async (req, res) => {
     if (req.method === 'POST' && req.url === '/api/score') {
       if (pronunciation.name === 'off') return json(res, 409, { error: 'Pronunciation scoring is off. Turn it on in Setup.' });
       const body = await readJson<ScoreRequest>(req);
-      if (!body.audio || !body.text || !ACCENTS[body.accent]) {
+      if (!isText(body.audio) || !isText(body.text) || !isAccent(body.accent)) {
         return json(res, 400, { error: 'audio, text and a valid accent are required' });
       }
       const result = await pronunciation.score(base64ToBytes(body.audio), body.text, body.accent);
@@ -120,6 +150,7 @@ const server = createServer(async (req, res) => {
     }
     json(res, 404, { error: 'not found' });
   } catch (e) {
+    if (e instanceof RequestError) return json(res, e.status, { error: e.message });
     log('http error', e);
     json(res, 500, { error: errorText(e) });
   }
@@ -132,8 +163,7 @@ server.on('upgrade', (req, socket, head) => {
     socket.destroy();
     return;
   }
-  const origin = req.headers.origin;
-  if (!config.allowedOrigins.includes('*') && (!origin || !config.allowedOrigins.includes(origin))) {
+  if (!originAllowed(req.headers.origin, req.headers.host, config.allowedOrigins)) {
     socket.destroy();
     return;
   }
@@ -153,6 +183,9 @@ wss.on('connection', (ws) => {
     log,
   });
   ws.send(JSON.stringify({ type: 'ready', providers }));
+  // Without a listener, a broken frame or one over maxPayload would take the whole server down.
+  // The socket closes itself afterwards.
+  ws.on('error', (e) => log('socket error', errorText(e)));
   ws.on('message', (data, isBinary) => {
     if (isBinary) {
       const buf = data as Buffer;
@@ -169,7 +202,7 @@ wss.on('connection', (ws) => {
     }
     session.handle(msg).catch((e) => {
       log('session error', e);
-      ws.send(JSON.stringify({ type: 'error', message: errorText(e) }));
+      if (ws.readyState === ws.OPEN) ws.send(JSON.stringify({ type: 'error', message: errorText(e) }));
     });
   });
   ws.on('close', () => session.close());

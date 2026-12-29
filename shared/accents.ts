@@ -57,6 +57,9 @@ export const ACCENTS: Record<AccentId, AccentConfig> = {
   },
 };
 
+/** Whether a value from outside is one of the accents (and not, say, 'constructor'). */
+export const isAccent = (v: unknown): v is AccentId => typeof v === 'string' && Object.hasOwn(ACCENTS, v);
+
 export const ACCENTS_BY_LANG: Record<Lang, AccentId[]> = {
   fr: ['fr-FR', 'fr-CA'],
   es: ['es-ES', 'es-MX'],

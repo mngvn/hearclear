@@ -41,8 +41,8 @@ export function loadConfig(env: Env = process.env) {
   return {
     port: num('PORT', 8787),
     host: env.HOST || '127.0.0.1',
-    /** Comma-separated origins allowed to call the API; '*' for any (default, since we bind to localhost). */
-    allowedOrigins: (env.ALLOWED_ORIGINS || '*').split(',').map((s) => s.trim()),
+    /** Comma-separated origins allowed to call the API; empty: only the app itself (see origin.ts); '*': any website. */
+    allowedOrigins: (env.ALLOWED_ORIGINS || '').split(',').map((s) => s.trim()).filter(Boolean),
     /** SETUP_WIZARD=off refuses every change from the in-app setup wizard. */
     setupLocked: env.SETUP_WIZARD === 'off',
 
