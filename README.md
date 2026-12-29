@@ -74,7 +74,8 @@ is shipped to the client.
 | `LLM_PROVIDER`, `STT_PROVIDER`, `TTS_PROVIDER`, `PRONUNCIATION_PROVIDER` | | force a provider, e.g. `mock` even when a key is set |
 | `SETUP_WIZARD=off` | | makes the in-app wizard read-only |
 | `PRICE_STT_PER_HOUR`, `PRICE_TTS_PER_M_CHARS`, `SPEECHACE_COST_PER_CALL` | cost meter | USD; set to your contract prices |
-| `PORT`, `HOST`, `ALLOWED_ORIGINS` | | default `8787`, `127.0.0.1`, `*` |
+| `PORT`, `HOST` | | default `8787`, `127.0.0.1` |
+| `ALLOWED_ORIGINS` | websites that may use the server, comma-separated | default: only the app on localhost, on this machine's tailnet name or on its LAN address. Set it if you host the web app somewhere else |
 
 App side (optional): `EXPO_PUBLIC_API_URL` (default `http://localhost:8787`). It's a URL,
 not a secret.

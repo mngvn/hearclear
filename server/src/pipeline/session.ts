@@ -1,7 +1,7 @@
 // One WebSocket conversation: receives turn audio, runs STT → partner LLM → TTS, and in
 // parallel pronunciation scoring → tutor feedback. The reply never waits for scoring.
 import { performance } from 'node:perf_hooks';
-import { ACCENTS } from '../../../shared/accents';
+import { ACCENTS, isAccent } from '../../../shared/accents';
 import { SentenceChunker } from '../../../shared/chunker';
 import { addCost, llmCost, sttCost, ttsCost, zeroCost, type LlmUsage, type SpeechPrices } from '../../../shared/cost';
 import { pronunciationCandidates, prioritizeCorrections, reconcileCorrections } from '../../../shared/feedback';
@@ -39,6 +39,10 @@ interface TurnCost {
   scoringCalls: number;
 }
 
+/** The most audio one turn may hold (10 minutes). The app ends a turn after a pause, so only a
+ * client that never ends one gets here; without a limit it would fill the server's memory. */
+const MAX_TURN_SAMPLES = 10 * 60 * SAMPLE_RATE;
+
 const since = (t0: number) => Math.round(performance.now() - t0);
 
 export class ConversationSession {
@@ -58,13 +62,13 @@ export class ConversationSession {
     this.deps.log?.(...args);
   }
 
-  handle(msg: ClientMessage): Promise<void> {
-    switch (msg.type) {
+  /** Messages come from outside: whatever is wrong with one rejects, and never throws at the caller. */
+  async handle(msg: ClientMessage): Promise<void> {
+    switch (msg?.type) {
       case 'start':
         return this.start(msg.session, msg.history, msg.partnerOpens);
       case 'turn_start':
-        this.turnStart(msg.turnId);
-        return Promise.resolve();
+        return this.turnStart(msg.turnId);
       case 'turn_end':
         return this.turnEnd(msg.turnId, msg.pausesMs, msg.speechMs, msg.vadHangoverMs);
       case 'turn_cancel':
@@ -72,16 +76,18 @@ export class ConversationSession {
           this.turn.stt.abort();
           this.turn = undefined;
         }
-        return Promise.resolve();
+        return;
       case 'ping':
         this.send({ type: 'pong', t: msg.t });
-        return Promise.resolve();
+        return;
+      default:
+        throw new Error('Unknown message');
     }
   }
 
   /** Binary frame: 16 kHz mono PCM16 for the active turn. */
   handleAudio(pcm: Int16Array) {
-    if (!this.turn) return;
+    if (!this.turn || this.turn.samples + pcm.length > MAX_TURN_SAMPLES) return;
     this.turn.pcm.push(pcm);
     this.turn.samples += pcm.length;
     this.turn.stt.write(pcm);
@@ -94,6 +100,9 @@ export class ConversationSession {
   }
 
   private async start(spec: SessionSpec, history: ChatTurn[], partnerOpens: boolean) {
+    if (!isAccent(spec?.accent) || !Array.isArray(spec.goals) || !Array.isArray(history)) {
+      throw new Error('That is not a valid conversation to start');
+    }
     this.spec = spec;
     this.history = [...history];
     this.goals = initialGoalState(spec.goals);

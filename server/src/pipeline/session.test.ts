@@ -4,7 +4,7 @@ import type { ServerMessage } from '../../../shared/protocol';
 import type { SessionSpec } from '../../../shared/types';
 import { MockLlmProvider } from '../llm/mock';
 import { MockPronunciationEngine } from '../speech/pronunciation';
-import { MockStt } from '../speech/stt';
+import { MockStt, type SttProvider } from '../speech/stt';
 import { MockTts } from '../speech/tts';
 import { ConversationSession } from './session';
 
@@ -22,11 +22,11 @@ const spec: SessionSpec = {
   vocab: [],
 };
 
-function makeSession() {
+function makeSession(stt: Partial<SttProvider> = {}) {
   const out: ServerMessage[] = [];
   const s = new ConversationSession({
     llm: new MockLlmProvider(),
-    stt: new MockStt(),
+    stt: Object.assign(new MockStt(), stt),
     tts: new MockTts(),
     pronunciation: new MockPronunciationEngine(),
     prices: DEFAULT_SPEECH_PRICES,
@@ -94,5 +94,31 @@ describe('ConversationSession', () => {
     await s.handle({ type: 'turn_cancel', turnId: 't1' });
     await s.handle({ type: 'turn_end', turnId: 't1', pausesMs: [], speechMs: 0, vadHangoverMs: 0 });
     expect(out).toEqual([]);
+  });
+
+  it('rejects malformed messages instead of throwing at the socket', async () => {
+    const { s } = makeSession();
+    const bad = [
+      null,
+      { type: 'nope' },
+      { type: 'start' },
+      { type: 'start', session: { ...spec, accent: 'constructor' }, history: [], partnerOpens: false },
+      { type: 'start', session: { ...spec, goals: undefined }, history: [], partnerOpens: false },
+    ];
+    for (const msg of bad) {
+      // Called without await first: a synchronous throw here would escape the promise.
+      const p = s.handle(msg as never);
+      await expect(p).rejects.toThrow();
+    }
+  });
+
+  it('stops keeping audio when a turn never ends', async () => {
+    const written: number[] = [];
+    const { s } = makeSession({ start: () => ({ write: (pcm) => written.push(pcm.length), finish: async () => ({ text: '', words: [] }), abort() {} }) });
+    await s.handle({ type: 'start', session: spec, history: [], partnerOpens: false });
+    await s.handle({ type: 'turn_start', turnId: 't1' });
+    const minute = new Int16Array(16000 * 60);
+    for (let i = 0; i < 15; i++) s.handleAudio(minute);
+    expect(written.length).toBe(10);
   });
 });
